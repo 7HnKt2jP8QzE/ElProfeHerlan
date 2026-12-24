@@ -112,11 +112,11 @@
   </div>
 
   <script>
-    // Simplified local version (no Firebase required for basic use)
     const canvas = document.getElementById("boardCanvas");
     const ctx = canvas.getContext("2d");
     const container = document.getElementById("canvasContainer");
     let currentTool = "pen", currentColor = "#0f172a", currentSize = 3, isDrawing = false, points = [];
+    let currentRoom = "";
 
     function resize() {
       const rect = container.getBoundingClientRect();
@@ -148,16 +148,46 @@
     });
     canvas.addEventListener("pointerup", () => { isDrawing = false; });
 
-    document.getElementById("createRoomBtn").onclick = () => {
+    function enterBoard(code) {
+      currentRoom = code || "LOCAL";
+      document.getElementById("activeRoomCode").textContent = currentRoom;
       document.getElementById("lobbyScreen").classList.add("hidden");
       document.getElementById("boardApp").classList.remove("hidden");
       document.getElementById("boardApp").classList.add("flex");
-      document.getElementById("activeRoomCode").textContent = "LOCAL";
-      resize();
+      setTimeout(resize, 100);
+    }
+
+    document.getElementById("createRoomBtn").onclick = () => {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "";
+      for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      enterBoard(code);
     };
+
+    document.getElementById("joinRoomBtn").onclick = () => {
+      const code = document.getElementById("roomCodeInput").value.trim().toUpperCase();
+      if (code.length < 4) {
+        document.getElementById("lobbyError").textContent = "Ingresa un código válido (mínimo 4 caracteres).";
+        document.getElementById("lobbyError").classList.remove("hidden");
+        return;
+      }
+      document.getElementById("lobbyError").classList.add("hidden");
+      enterBoard(code);
+    };
+
+    document.getElementById("roomCodeInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") document.getElementById("joinRoomBtn").click();
+    });
+
     document.getElementById("leaveRoomBtn").onclick = () => {
       document.getElementById("boardApp").classList.add("hidden");
       document.getElementById("lobbyScreen").classList.remove("hidden");
+    };
+
+    document.getElementById("copyCodeBtn").onclick = () => {
+      if (currentRoom) {
+        navigator.clipboard.writeText(currentRoom).then(() => alert("Código copiado: " + currentRoom));
+      }
     };
 
     document.querySelectorAll(".tool-btn").forEach(btn => {
@@ -191,10 +221,8 @@
     document.getElementById("clearBtn").onclick = () => { ctx.clearRect(0,0,canvas.width,canvas.height); };
     document.getElementById("downloadBtn").onclick = () => {
       const a = document.createElement("a");
-      a.download = "pizarra.png";
+      a.download = "pizarra-" + currentRoom + ".png";
       a.href = canvas.toDataURL();
       a.click();
     };
-  </script>
-</body>
-</html>
+  </script>\n</body>\n</html>
