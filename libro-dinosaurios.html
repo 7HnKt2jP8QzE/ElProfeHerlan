@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El dinosaurio que se quitó el disfraz</title>
+<style>
+body { font-family: system-ui, sans-serif; background:#1a1a2e; margin:0; display:flex; justify-content:center; align-items:center; min-height:100vh; }
+.book-container { perspective:2500px; }
+.book { width:780px; height:520px; position:relative; }
+.page { position:absolute; width:100%; height:100%; background:white; border-radius:10px; padding:28px; box-sizing:border-box; box-shadow:0 8px 25px rgba(0,0,0,.3); backface-visibility:hidden; transform-origin:left center; transition:transform .7s; overflow:auto; text-align:center; }
+.page h1,.page h2 { color:#0d6efd; margin:0 0 10px 0; }
+.page img { 
+  max-width: 85%; 
+  max-height: 260px; 
+  object-fit: contain; 
+  border-radius: 10px; 
+  margin: 12px auto; 
+  display: block; 
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.page img:hover { transform: scale(1.03); }
+.controls { position:absolute; bottom:-70px; width:100%; text-align:center; }
+.controls button { background:#0d6efd; color:white; border:none; padding:12px 26px; border-radius:50px; margin:0 6px; cursor:pointer; }
+.page-num { position:absolute; bottom:8px; right:15px; color:#aaa; font-size:.85rem; }
+
+/* Lightbox */
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+}
+.lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 8px;
+}
+.lightbox .close {
+  position: absolute;
+  top: 20px; right: 30px;
+  color: white;
+  font-size: 40px;
+  cursor: pointer;
+}
+@media(max-width:850px){ .book{width:95vw;height:70vh} .page{padding:16px} .page img{max-height:200px;} }
+</style>
+</head>
+<body>
+<div class="book-container">
+  <div class="book" id="book">
+
+<div class="page"><h1>El dinosaurio que se quitó el disfraz</h1><img src="imageges/Thiago/libroDinosauriosThiago/portada-de-libro-infantil-1(1).jpg" onclick="openLightbox(this.src)"><h2>Lección 1 - Dinosaurios</h2><div class="page-num">Portada</div></div>
+<div class="page"><h2>Página 1</h2><img src="imageges/Thiago/libroDinosauriosThiago/ilustración-educativa-dinosaurios-grises-2.jpg" onclick="openLightbox(this.src)"><p>Hace muchos años, en los museos, los dinosaurios se veían siempre iguales: grandes, grises y un poco aburridos, como si fueran de piedra. La gente pensaba que eran lagartos gigantes que solo caminaban despacio y rugían.</p><p>Pero un día, unos científicos empezaron a encontrar algo extraño en las rocas…</p><div class="page-num">1</div></div>
+<div class="page"><h2>Página 2</h2><img src="imageges/Thiago/libroDinosauriosThiago/fósiles-de-dinosaurio-con-3.jpg" onclick="openLightbox(this.src)"><p>¡Plumas!</p><p>En China y Mongolia descubrieron fósiles con impresiones de plumas. No eran plumas para volar como las de las aves, sino plumas para abrigarse, para verse bonitos o para no caerse al correr.</p><p>El mapa viejo de los dinosaurios estaba incompleto.</p><div class="page-num">2</div></div>
+<div class="page"><h2>Página 3</h2><img src="imageges/Thiago/libroDinosauriosThiago/un-t-rex-grande-recibiendo-4.jpg" onclick="openLightbox(this.src)"><p>Imagina que el T-Rex del museo recibe una carta:</p><p>“Estimado T-Rex, ya no eres un lagarto gris. Ahora tienes plumas de colores.”</p><p>Al principio nadie quería creerlo. ¡Llevaban años viéndolo igual! Pero las pruebas estaban ahí, en las piedras.</p><div class="page-num">3</div></div>
+<div class="page"><h2>Página 4</h2><img src="imageges/Thiago/libroDinosauriosThiago/científicos-emocionados-mirando-al-5.jpg" onclick="openLightbox(this.src)"><p>Los científicos no se enojaron. Se emocionaron.</p><p>Compararon huesos, miraron con microscopios y dijeron: “Algunos dinosaurios usaban las plumas para cortejar, como los pavos reales, o para mantenerse calientes.”</p><p>El dinosaurio no cambió… nosotros aprendimos a verlo mejor.</p><div class="page-num">4</div></div>
+<div class="page"><h2>Página 5</h2><img src="imageges/Thiago/libroDinosauriosThiago/niño-explorador-con-libreta-6.jpg" onclick="openLightbox(this.src)"><p>Un buen explorador no se frustra cuando algo no cuadra.</p><p>Anota lo que ve, revisa otra vez y hace preguntas.</p><p>¿De qué color era realmente ese dinosaurio? ¿Corría más rápido de lo que pensábamos?</p><div class="page-num">5</div></div>
+<div class="page"><h2>Página 6</h2><img src="imageges/Thiago/libroDinosauriosThiago/dos-lupas-una-mostrando-7.jpg" onclick="openLightbox(this.src)"><p><strong>Dos preguntas importantes:</strong></p><p>1. ¿Qué es una pista? Algo que sí podemos ver o medir (un hueso, una pluma fosilizada).</p><p>2. ¿Qué es una conclusión? La idea que armamos con varias pistas… sabiendo que mañana puede llegar una nueva.</p><div class="page-num">6</div></div>
+<div class="page"><h2>Página 7</h2><img src="imageges/Thiago/libroDinosauriosThiago/dinosaurios-coloridos-y-con-8.jpg" onclick="openLightbox(this.src)"><p>El cuaderno del explorador nunca se acaba.</p><p>Cada descubrimiento abre una puerta nueva.</p><p>Los dinosaurios no eran estatuas aburridas. Eran animales vivos, coloridos y mucho más interesantes de lo que creíamos.</p><div class="page-num">7</div></div>
+<div class="page"><h2>Página 8 - Tu misión</h2><img src="imageges/Thiago/libroDinosauriosThiago/niño-dibujando-su-propio-9.jpg" onclick="openLightbox(this.src)"><p>Dibuja tu dinosaurio favorito con plumas y colores.</p><p>Escribe una pregunta que te gustaría hacerle a un científico.</p><p><strong>¡La ciencia cambia cuando hacemos buenas preguntas!</strong></p><div class="page-num">8</div></div>
+
+  </div>
+  <div class="controls">
+    <button onclick="prev()">← Anterior</button>
+    <button onclick="next()">Siguiente →</button>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="close">&times;</span>
+  <img id="lightbox-img" src="">
+</div>
+
+<script>
+let current=0; const pages=document.querySelectorAll('.page'); const total=pages.length;
+function update(){
+  pages.forEach((p,i)=>{
+    p.style.transform = i<current ? 'rotateY(-180deg)' : 'rotateY(0deg)';
+    p.style.zIndex = i<current ? i : total-i;
+  });
+}
+function next(){ if(current<total-1){current++;update();} }
+function prev(){ if(current>0){current--;update();} }
+document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight')next(); if(e.key==='ArrowLeft')prev(); });
+update();
+
+// Lightbox functions
+function openLightbox(src) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').style.display = 'flex';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').style.display = 'none';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DINO-ORBITA</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Chakra+Petch:wght@700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#050814;color:white;font-family:'Fredoka',sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;z-index:0}
+.ui{position:relative;z-index:1;padding:15px;max-width:1000px;margin:auto}
+.glass{background:rgba(10,15,30,.85);border:2px solid #22d3ee;border-radius:16px;padding:15px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.brand{font-size:1.5rem;font-weight:700;background:linear-gradient(90deg,#4ade80,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.pills span{background:#1e293b;padding:6px 12px;border-radius:20px;margin-left:8px}
+.arena{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.arena{grid-template-columns:1fr}}
+.eq{font-family:'Chakra Petch';font-size:2.2rem;text-align:center;margin:15px 0}
+.input{width:100%;font-size:1.8rem;text-align:center;padding:10px;border-radius:10px;border:2px solid #22d3ee;background:#020617;color:white}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.key{padding:12px;font-size:1.3rem;background:#334155;border:none;border-radius:10px;color:white;cursor:pointer}
+.btn{width:100%;padding:12px;margin-top:8px;background:#4ade80;border:none;border-radius:10px;font-weight:700;font-size:1.1rem;cursor:pointer}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:10;display:flex;align-items:center;justify-content:center}
+.overlay.hidden{display:none}
+.modal{background:#0f172a;padding:30px;border-radius:20px;text-align:center;border:2px solid #22d3ee}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="ui">
+  <div class="glass top">
+    <div class="brand">🦖🚀 DINO-ORBITA</div>
+    <div class="pills">
+      <span>🛡️ <span id="shields">⚡⚡⚡</span></span>
+      <span>🔥 x<span id="combo">1</span></span>
+      <span>⭐ <span id="score">0</span></span>
+    </div>
+  </div>
+  <div class="glass arena">
+    <div>
+      <div id="level">Nivel 1</div>
+      <div class="eq" id="eq">14 + 28 = ?</div>
+      <div id="story" style="color:#fbbf24;text-align:center">Escaneando sector...</div>
+      <div id="feedback" style="text-align:center;margin-top:10px;min-height:30px"></div>
+    </div>
+    <div>
+      <input id="ans" class="input" type="number" placeholder="Tu respuesta">
+      <div class="keys" id="keys"></div>
+      <button class="btn" id="hint" style="background:#0ea5e9;margin-bottom:6px">📡 Pista Radar</button>
+      <button class="btn" id="fire">🚀 DISPARAR</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="start">
+  <div class="modal">
+    <div style="font-size:3.5rem">🦖🛸🦕</div>
+    <h1 style="color:#4ade80">DINO-ORBITA</h1>
+    <p>¡Resuelve y rescata los fósiles!</p>
+    <input id="playerName" placeholder="Nombre del explorador" style="padding:12px;border-radius:12px;width:80%;margin:12px 0;border:1px solid #22d3ee;background:#020617;color:white;font-size:1rem" value="Thiago">
+    <button class="btn" id="go" style="font-size:1.2rem;margin-top:8px">⚡ ¡EMPEZAR!</button>
+  </div>
+</div>
+
+<script>
+// Canvas effects
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let W, H;
+function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+addEventListener('resize', resize); resize();
+
+const stars = Array.from({length:100}, () => ({x:Math.random()*W, y:Math.random()*H, s:Math.random()*1.8+.4, v:Math.random()*.6+.2}));
+const rocks = Array.from({length:6}, () => ({x:Math.random()*W, y:Math.random()*H*.5, r:18+Math.random()*25, rot:0, vr:(Math.random()-.5)*.03, fossil:Math.random()>.4}));
+let particles = [];
+
+let state = { q:0, score:0, streak:0, shields:3, level:0 };
+function draw(){
+  ctx.fillStyle = '#050814';
+  ctx.fillRect(0,0,W,H);
+  stars.forEach(s => {
+    s.x -= s.v; if(s.x < 0) s.x = W;
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.s, 0, 6.28); ctx.fill();
+  });
+  rocks.forEach(r => {
+    r.x -= .5; if(r.x < -40) r.x = W+40;
+    r.rot += r.vr;
+    ctx.save(); ctx.translate(r.x, r.y); ctx.rotate(r.rot);
+    ctx.fillStyle = r.fossil ? 'rgba(251,191,36,.35)' : 'rgba(100,116,139,.4)';
+    ctx.beginPath();
+    for(let i=0;i<5;i++){
+      const a = i/5*6.28, rad = r.r*(.75+(i%2)*.25);
+      i ? ctx.lineTo(Math.cos(a)*rad, Math.sin(a)*rad) : ctx.moveTo(Math.cos(a)*rad, Math.sin(a)*rad);
+    }
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  });
+
+  // Progress rail at bottom
+  const railY = H - 40;
+  ctx.strokeStyle = "rgba(34, 211, 238, 0.4)";
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(50, railY); ctx.lineTo(W-50, railY); ctx.stroke();
+  for(let i=0; i<10; i++){
+    const x = 60 + (i/9)*(W-120);
+    const done = i < state.q;
+    ctx.fillStyle = done ? "#4ade80" : "rgba(148,163,184,0.5)";
+    ctx.beginPath(); ctx.arc(x, railY, done?6:4, 0, 6.28); ctx.fill();
+  }
+
+  // Rex-Bot
+  const bx = 60 + ((typeof state !== "undefined" ? state.q : 0) / 10) * (W - 120);
+  ctx.fillStyle = '#22c55e';
+  ctx.beginPath(); ctx.roundRect(bx-22, H-70, 44, 26, 8); ctx.fill();
+  ctx.fillStyle = '#fde047';
+  ctx.beginPath(); ctx.arc(bx+8, H-57, 6, 0, 6.28); ctx.fill();
+
+  particles = particles.filter(p => {
+    p.x += p.vx; p.y += p.vy; p.l -= .025;
+    ctx.globalAlpha = Math.max(0, p.l);
+    ctx.fillStyle = p.c;
+    ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, 6.28); ctx.fill();
+    return p.l > 0;
+  });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(draw);
+}
+draw();
+
+function explode(x, y, color){
+  for(let i=0; i<20; i++){
+    const a = Math.random()*6.28;
+    particles.push({x, y, vx:Math.cos(a)*5, vy:Math.sin(a)*5, l:1, c:color});
+  }
+}
+
+// Game
+const LEVELS = [
+  [{eq:"14+28", a:42}, {eq:"65-19", a:46}, {eq:"37+46", a:83}, {eq:"92-35", a:57}, {eq:"128+75", a:203},
+   {eq:"310-145", a:165}, {eq:"245+168", a:413}, {eq:"500-238", a:262}, {eq:"419+381", a:800}, {eq:"734-489", a:245}],
+  [{eq:"8×7", a:56}, {eq:"72÷8", a:9}, {eq:"12×6", a:72}, {eq:"96÷6", a:16}, {eq:"15×9", a:135},
+   {eq:"144÷12", a:12}, {eq:"24×5", a:120}, {eq:"225÷15", a:15}, {eq:"18×11", a:198}, {eq:"360÷24", a:15}]
+];
+
+function showQ(){
+  const item = LEVELS[state.level][state.q];
+  document.getElementById('eq').textContent = item.eq + " = ?";
+  document.getElementById('level').textContent = "Nivel " + (state.level+1);
+  document.getElementById('ans').value = "";
+  document.getElementById('feedback').textContent = "";
+  updateHUD();
+}
+function updateHUD(){
+  document.getElementById('shields').textContent = "⚡".repeat(state.shields) || "💥";
+  document.getElementById('combo').textContent = state.streak >= 3 ? 2 : 1;
+  document.getElementById('score').textContent = state.score;
+}
+function check(){
+  const val = Number(document.getElementById('ans').value);
+  const correct = LEVELS[state.level][state.q].a;
+  if(val === correct){
+    state.streak++; state.score += 100 * (state.streak>=3?2:1);
+    document.getElementById('feedback').textContent = "💥 ¡Correcto!";
+    explode(W/2, H/2, "#4ade80");
+  } else {
+    state.streak = 0; state.shields--;
+    document.getElementById('feedback').textContent = "Era " + correct;
+    explode(W/2, H/2, "#fb7185");
+  }
+  updateHUD();
+  setTimeout(() => {
+    if(state.shields <= 0){ alert("Escudo agotado"); state.shields=3; state.q=0; }
+    else if(state.q < 9) state.q++;
+    else { alert("¡Nivel completado!"); state.level = (state.level+1)%2; state.q=0; }
+    showQ();
+  }, 900);
+}
+
+// Keys
+const keys = document.getElementById('keys');
+"789456123C0⌫".split("").forEach(k => {
+  const b = document.createElement('button');
+  b.className = 'key'; b.textContent = k;
+  b.onclick = () => {
+    const inp = document.getElementById('ans');
+    if(k==='C') inp.value='';
+    else if(k==='⌫') inp.value = inp.value.slice(0,-1);
+    else inp.value += k;
+  };
+  keys.appendChild(b);
+});
+document.getElementById('fire').onclick = check;
+document.getElementById('ans').onkeydown = e => { if(e.key==='Enter') check(); };
+
+let playerName = "Explorador";
+document.getElementById('go').onclick = () => {
+  const n = document.getElementById('playerName').value.trim();
+  if(n) playerName = n;
+  document.getElementById('start').classList.add('hidden');
+  showQ();
+};
+document.getElementById('hint').onclick = () => {
+  const item = LEVELS[state.level][state.q];
+  document.getElementById('feedback').textContent = "📡 Pista: Piensa paso a paso";
+  document.getElementById('feedback').style.color = "#a78bfa";
+};
+
+document.getElementById('go').onclick = () => {
+  document.getElementById('start').classList.add('hidden');
+  showQ();
+};
+</script>
+</body>
+</html>
