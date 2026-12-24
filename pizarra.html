@@ -26,7 +26,7 @@
           <i class="fa-solid fa-chalkboard-user"></i>
         </div>
         <h1 class="text-2xl font-bold text-slate-900">Pizarra Colaborativa</h1>
-        <p class="text-sm text-slate-500 mt-1">Comparte un código y resuelve ejercicios en vivo</p>
+        <p class="text-sm text-slate-500 mt-1">Comparte un código y dibuja en tiempo real</p>
       </div>
       <div class="mb-5">
         <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Tu nombre (opcional)</label>
@@ -45,8 +45,8 @@
       </div>
       <p id="lobbyError" class="text-xs text-rose-600 mt-3 text-center hidden"></p>
       <div class="mt-6 pt-4 border-t flex items-center justify-center gap-2 text-xs text-slate-400">
-        <span id="connStatusDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-        <span id="connStatusText">Modo local listo</span>
+        <span id="connStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <span id="connStatusText">Conectando...</span>
       </div>
     </div>
   </div>
@@ -98,8 +98,6 @@
         <button data-bg="lined" class="bg-btn px-3 h-8 rounded-lg text-xs font-semibold">Rayado</button>
       </div>
       <div class="flex items-center gap-1 ml-auto">
-        <button id="undoBtn" class="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-rotate-left"></i></button>
-        <button id="redoBtn" class="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-rotate-right"></i></button>
         <button id="clearBtn" class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center"><i class="fa-regular fa-trash-can"></i></button>
         <button id="downloadBtn" class="h-9 px-3 rounded-xl bg-blue-600 text-white text-xs font-semibold flex items-center gap-1"><i class="fa-solid fa-download"></i> PNG</button>
       </div>
@@ -107,21 +105,38 @@
 
     <main id="canvasContainer" class="relative flex-1 w-full overflow-hidden bg-plain">
       <canvas id="boardCanvas" class="w-full h-full"></canvas>
-      <input id="floatingTextInput" type="text" placeholder="Escribe aquí..." class="hidden absolute z-30 bg-white border-2 border-blue-500 rounded-lg px-2 py-1 shadow-lg" />
     </main>
   </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, deleteDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBPPHbpcDEescQMVggTIaT18k9NYNwuO5E",
+      authDomain: "pizarra-herlan.firebaseapp.com",
+      projectId: "pizarra-herlan",
+      storageBucket: "pizarra-herlan.firebasestorage.app",
+      messagingSenderId: "145196445086",
+      appId: "1:145196445086:web:ec31dc300219224ec17a8f"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
     const canvas = document.getElementById("boardCanvas");
     const ctx = canvas.getContext("2d");
     const container = document.getElementById("canvasContainer");
     let currentTool = "pen", currentColor = "#0f172a", currentSize = 3, isDrawing = false, points = [];
     let currentRoom = "";
+    let unsubscribe = null;
+    let elements = [];
 
     function resize() {
       const rect = container.getBoundingClientRect();
       canvas.width = rect.width;
       canvas.height = rect.height;
+      redraw();
     }
     window.addEventListener("resize", resize);
 
@@ -130,64 +145,99 @@
       return { x: e.clientX - rect.left, y: e.clientY - rect.top };
     }
 
+    function redraw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      elements.forEach(el => {
+        if (el.type === "pen" || el.type === "eraser") {
+          ctx.beginPath();
+          ctx.strokeStyle = el.type === "eraser" ? "#ffffff" : el.color;
+          ctx.lineWidth = el.size;
+          ctx.lineCap = "round";
+          if (el.points && el.points.length > 0) {
+            ctx.moveTo(el.points[0].x, el.points[0].y);
+            el.points.forEach(p => ctx.lineTo(p.x, p.y));
+            ctx.stroke();
+          }
+        }
+      });
+    }
+
     canvas.addEventListener("pointerdown", e => {
       isDrawing = true;
       points = [getPos(e)];
-      ctx.beginPath();
-      ctx.moveTo(points[0].x, points[0].y);
     });
     canvas.addEventListener("pointermove", e => {
       if (!isDrawing) return;
       const p = getPos(e);
       points.push(p);
-      ctx.lineTo(p.x, p.y);
+      ctx.beginPath();
       ctx.strokeStyle = currentTool === "eraser" ? "#ffffff" : currentColor;
       ctx.lineWidth = currentSize;
       ctx.lineCap = "round";
+      ctx.moveTo(points[points.length-2].x, points[points.length-2].y);
+      ctx.lineTo(p.x, p.y);
       ctx.stroke();
     });
-    canvas.addEventListener("pointerup", () => { isDrawing = false; });
+    canvas.addEventListener("pointerup", async () => {
+      if (!isDrawing || points.length < 2) { isDrawing = false; return; }
+      isDrawing = false;
+      const stroke = { type: currentTool, color: currentColor, size: currentSize, points: points };
+      try {
+        await addDoc(collection(db, "rooms", currentRoom, "strokes"), stroke);
+      } catch (err) { console.error(err); }
+      points = [];
+    });
 
-    function enterBoard(code) {
-      currentRoom = code || "LOCAL";
+    function enterRoom(code) {
+      currentRoom = code.toUpperCase();
       document.getElementById("activeRoomCode").textContent = currentRoom;
       document.getElementById("lobbyScreen").classList.add("hidden");
       document.getElementById("boardApp").classList.remove("hidden");
       document.getElementById("boardApp").classList.add("flex");
-      setTimeout(resize, 100);
+      setTimeout(resize, 50);
+
+      if (unsubscribe) unsubscribe();
+      const q = query(collection(db, "rooms", currentRoom, "strokes"), orderBy("__name__"));
+      unsubscribe = onSnapshot(q, (snapshot) => {
+        elements = [];
+        snapshot.forEach(doc => elements.push(doc.data()));
+        redraw();
+      });
     }
 
     document.getElementById("createRoomBtn").onclick = () => {
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
       let code = "";
       for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
-      enterBoard(code);
+      enterRoom(code);
     };
 
     document.getElementById("joinRoomBtn").onclick = () => {
-      const code = document.getElementById("roomCodeInput").value.trim().toUpperCase();
+      const code = document.getElementById("roomCodeInput").value.trim();
       if (code.length < 4) {
-        document.getElementById("lobbyError").textContent = "Ingresa un código válido (mínimo 4 caracteres).";
+        document.getElementById("lobbyError").textContent = "Código inválido";
         document.getElementById("lobbyError").classList.remove("hidden");
         return;
       }
       document.getElementById("lobbyError").classList.add("hidden");
-      enterBoard(code);
+      enterRoom(code);
     };
 
-    document.getElementById("roomCodeInput").addEventListener("keydown", e => {
-      if (e.key === "Enter") document.getElementById("joinRoomBtn").click();
-    });
-
     document.getElementById("leaveRoomBtn").onclick = () => {
+      if (unsubscribe) unsubscribe();
       document.getElementById("boardApp").classList.add("hidden");
       document.getElementById("lobbyScreen").classList.remove("hidden");
     };
 
     document.getElementById("copyCodeBtn").onclick = () => {
-      if (currentRoom) {
-        navigator.clipboard.writeText(currentRoom).then(() => alert("Código copiado: " + currentRoom));
-      }
+      navigator.clipboard.writeText(currentRoom);
+      alert("Código copiado: " + currentRoom);
+    };
+
+    document.getElementById("clearBtn").onclick = async () => {
+      if (!confirm("¿Limpiar toda la pizarra para todos?")) return;
+      const snapshot = await getDocs(collection(db, "rooms", currentRoom, "strokes"));
+      snapshot.forEach(doc => deleteDoc(doc.ref));
     };
 
     document.querySelectorAll(".tool-btn").forEach(btn => {
@@ -211,18 +261,9 @@
         btn.classList.add("active","bg-white");
       };
     });
-    document.querySelectorAll(".bg-btn").forEach(btn => {
-      btn.onclick = () => {
-        container.className = "relative flex-1 w-full overflow-hidden bg-" + btn.dataset.bg;
-        document.querySelectorAll(".bg-btn").forEach(b => b.classList.remove("active","bg-white"));
-        btn.classList.add("active","bg-white");
-      };
-    });
-    document.getElementById("clearBtn").onclick = () => { ctx.clearRect(0,0,canvas.width,canvas.height); };
-    document.getElementById("downloadBtn").onclick = () => {
-      const a = document.createElement("a");
-      a.download = "pizarra-" + currentRoom + ".png";
-      a.href = canvas.toDataURL();
-      a.click();
-    };
-  </script>\n</body>\n</html>
+
+    document.getElementById("connStatusDot").className = "w-2 h-2 rounded-full bg-emerald-500";
+    document.getElementById("connStatusText").textContent = "Conectado a Firebase";
+  </script>
+</body>
+</html>
