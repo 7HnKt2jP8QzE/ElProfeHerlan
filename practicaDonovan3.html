@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Práctica 3 de Física (25 ítems) | El Profe Herlan</title>
+  <link rel="icon" href="imagine_images/302dea85-9346-4791-b65f-08988d4ec5e6.jpg" type="image/jpeg" />
+  <style>
+    :root {
+      --primary: #0d6efd;
+      --primary-dark: #0a58ca;
+      --secondary: #20c997;
+      --dark: #1a1a2e;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --border: #cbd5e1;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* Header blanco El Profe Herlan */
+    .site-header {
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+    .logo img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--primary);
+      padding: 0.25rem 0.5rem;
+    }
+    #main-nav ul {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      align-items: center;
+    }
+    #main-nav a {
+      font-weight: 500;
+      color: #333;
+      transition: color 0.25s;
+    }
+    #main-nav a:hover { color: var(--primary); }
+    .btn-wa {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.65rem 1.35rem;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: background 0.25s;
+      white-space: nowrap;
+    }
+    .btn-wa:hover { background: var(--primary-dark); }
+
+    /* Barra de práctica */
+    .practice-bar {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #fff;
+      padding: 14px 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+    }
+    .practice-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .practice-bar h1 { font-size: 1.15rem; font-weight: 700; }
+    .practice-bar p { font-size: 0.86rem; opacity: 0.92; }
+    .header-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .counter-pill, .timer-box {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 10px;
+      padding: 6px 14px;
+      text-align: center;
+      min-width: 118px;
+    }
+    .counter-pill span, .timer-box span {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.9;
+    }
+    .counter-pill strong { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+    .timer-box strong { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+    .timer-warning {
+      background: #dc2626 !important;
+      border-color: #fecaca !important;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    main {
+      max-width: 960px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    #start-screen {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    #start-screen h2 { color: #1e3a8a; font-size: 1.65rem; margin-bottom: 10px; }
+    #start-screen p { color: var(--muted); max-width: 600px; margin: 0 auto 20px; }
+    .student-input-wrap { max-width: 380px; margin: 0 auto 18px; }
+    .student-input-wrap input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      text-align: center;
+    }
+    .plays-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-weight: 700;
+      margin-bottom: 22px;
+      font-size: 0.98rem;
+    }
+    .btn-play {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      font-size: 1.15rem;
+      padding: 14px 36px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(21, 128, 61, 0.3);
+    }
+
+    #quiz-container { display: none; }
+    .info-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    .badge-prac { background: #dbeafe; color: #1e40af; }
+    .badge-teo { background: #fef3c7; color: #92400e; }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .q-number { font-weight: 700; color: #1e3a8a; font-size: 0.95rem; }
+    .q-meta { display: flex; gap: 6px; align-items: center; }
+    .topic-tag {
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .q-text { font-size: 1rem; margin-bottom: 12px; font-weight: 500; }
+    .diagram-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    .diagram-box svg { max-width: 100%; height: auto; }
+    .options { display: grid; gap: 8px; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .option-label:hover { background: #eff6ff; border-color: #3b82f6; }
+    .option-label input[type="radio"] { margin-top: 3px; accent-color: #1e3a8a; }
+    .option-label.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); font-weight: 600; }
+    .option-label.incorrect { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+
+    .feedback { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 0.88rem; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--success-bg); color: #14532d; border-left: 4px solid var(--success); }
+    .feedback.err { background: var(--danger-bg); color: #7f1d1d; border-left: 4px solid var(--danger); }
+
+    .actions { display: flex; gap: 12px; justify-content: center; margin: 28px 0; flex-wrap: wrap; }
+    .actions button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: #1e3a8a; color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+
+    #results-panel {
+      display: none;
+      background: var(--card);
+      border: 2px solid #1e3a8a;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    #results-panel h2 { color: #1e3a8a; margin-bottom: 8px; }
+    .score-big { font-size: 2.5rem; font-weight: 800; margin: 10px 0; }
+    .stats-grid { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 14px; }
+    .stat-box { background: var(--bg); padding: 10px 18px; border-radius: 10px; font-size: 0.9rem; }
+    .sync-status { margin-top: 12px; font-size: 0.88rem; color: var(--muted); }
+
+    /* Contacto + Footer (2.ª imagen) */
+    .contact {
+      text-align: center;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      padding: 4rem 1.5rem;
+    }
+    .contact h2 { font-size: 2.2rem; margin-bottom: 0.6rem; }
+    .contact .btn-contact {
+      display: inline-block;
+      background: #fff;
+      color: var(--primary);
+      padding: 0.8rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 700;
+      margin-top: 1.25rem;
+    }
+    footer {
+      background: var(--dark);
+      color: #aaa;
+      text-align: center;
+      padding: 1.75rem 1rem;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .hamburger { display: block; }
+      #main-nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.12);
+        padding: 1rem 1.5rem;
+      }
+      #main-nav.open { display: block; }
+      #main-nav ul { flex-direction: column; align-items: flex-start; gap: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav">
+      <a href="index.html" class="logo">
+        <img src="imagine_images/302dea85-9346-4791-b65f-08988d4ec5e6.jpg" alt="Logo El Profe Herlan" />
+        El Profe Herlan
+      </a>
+      <button type="button" class="hamburger" id="hamburger" aria-label="Menú">☰</button>
+      <nav id="main-nav">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="index.html#servicios">Servicios</a></li>
+          <li><a href="estudiantes.html">Estudiantes</a></li>
+          <li><a href="pizarra.html">Pizarra</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <a href="https://wa.me/50672237728" class="btn-wa" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </header>
+
+  <div class="practice-bar">
+    <div class="practice-bar-inner">
+      <div>
+        <h1>Práctica 3 de Física (10.° Año) — 25 ítems</h1>
+        <p>15 prácticos (60%) · 10 teóricos (40%) con gráficos SVG</p>
+      </div>
+      <div class="header-controls">
+        <div class="counter-pill">
+          <span>Ingresos (Play)</span>
+          <strong id="header-play-count">0</strong>
+        </div>
+        <div class="timer-box" id="timer-box">
+          <span>Tiempo restante</span>
+          <strong id="timer">60:00</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="start-screen">
+      <h2>Práctica 3 — Temario completo + gráficos</h2>
+      <p>
+        Al presionar <strong>Play</strong> se mezclarán las 25 preguntas y comenzará el temporizador de 60 minutos. Tus datos de ingreso y calificación se registrarán en la pestaña <strong>Practica 3</strong> al pulsar <strong>Calificar práctica</strong>.
+      </p>
+      <div class="student-input-wrap">
+        <input type="text" id="student-name" placeholder="Nombre del estudiante (opcional)" />
+      </div>
+      <div class="plays-banner">
+        Veces que has presionado Play: <span id="start-play-count">0</span>
+      </div>
+      <div>
+        <button type="button" class="btn-play" id="play-btn">▶ Play</button>
+      </div>
+    </section>
+
+    <section id="quiz-container">
+      <div class="info-bar">
+        <div>
+          <strong>Intento #<span id="current-attempt">0</span></strong> · Estudiante: <span id="active-student">Anónimo</span>
+        </div>
+        <div class="badges">
+          <span class="badge badge-prac">15 Prácticos (60%)</span>
+          <span class="badge badge-teo">10 Teóricos (40%)</span>
+        </div>
+      </div>
+
+      <div id="results-panel">
+        <h2>Resultados de la Práctica 3</h2>
+        <div class="score-big" id="score-text">0 / 25</div>
+        <p id="grade-msg"></p>
+        <div class="stats-grid">
+          <div class="stat-box"><strong>Prácticos:</strong> <span id="stat-prac">0/15</span></div>
+          <div class="stat-box"><strong>Teóricos:</strong> <span id="stat-teo">0/10</span></div>
+          <div class="stat-box"><strong>Porcentaje:</strong> <span id="stat-pct">0%</span></div>
+        </div>
+        <p class="sync-status" id="sync-status"></p>
+      </div>
+
+      <form id="quiz-form"></form>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="submit-btn">Calificar práctica</button>
+        <button type="button" class="btn-secondary" id="replay-btn">▶ Play de nuevo (nuevo orden)</button>
+      </div>
+    </section>
+  </main>
+
+  <section id="contacto" class="contact">
+    <div class="container">
+      <h2>¿Listo para empezar?</h2>
+      <p>Escríbeme por WhatsApp y cuéntame qué necesitas. ¡Te ayudo a lograr tus metas!</p>
+      <a href="https://wa.me/50672237728" class="btn-contact" target="_blank" rel="noopener">Contactar por WhatsApp</a>
+      <p style="margin-top:1rem; opacity:.92;">WhatsApp: 7223-7728 | Presencial Cartago Centro • Tutorías Virtuales</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 El Profe Herlan | Matemáticas y Física-Mate • Cartago, Costa Rica</p>
+  </footer>
+
+  <script>
+    // Menú hamburguesa
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('main-nav');
+    hamburger.addEventListener('click', () => navMenu.classList.toggle('open'));
+    document.querySelectorAll('#main-nav a').forEach(link => {
+      link.addEventListener('click', () => navMenu.classList.remove('open'));
+    });
+
+    const PRACTICA_NAME = 'Practica 3';
+    const STORAGE_KEY = 'herla_fisica_practica_3_play_count';
+    const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbw8eGreUuc0mFVhz50tDwbVy7G-Ia6Uqd7DUm5b9A_h4Qn21bV4TotZr6-VKNvEdRiP/exec';
+    const PRAC_TOTAL = 15;
+    const TEO_TOTAL = 10;
+
+    const SVG_DIAGRAMS = {
+      vecSum: `<svg width="320" height="150" viewBox="0 0 320 150"><defs><marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#1d4ed8"/></marker></defs><line x1="60" y1="122" x2="290" y2="122" stroke="#94a3b8" stroke-width="1.5"/><line x1="60" y1="122" x2="60" y2="18" stroke="#94a3b8" stroke-width="1.5"/><line x1="60" y1="122" x2="210" y2="122" stroke="#1d4ed8" stroke-width="3" marker-end="url(#a1)"/><line x1="60" y1="122" x2="60" y2="42" stroke="#0f766e" stroke-width="3" marker-end="url(#a1)"/><text x="120" y="140" fill="#1d4ed8" font-size="12" font-weight="bold">F1 = 18 N (E)</text><text x="72" y="72" fill="#0f766e" font-size="12" font-weight="bold">F2 = 24 N (N)</text></svg>`,
+      relBikes: `<svg width="340" height="115" viewBox="0 0 340 115"><rect x="25" y="28" width="115" height="24" rx="5" fill="#1d4ed8"/><text x="34" y="44" fill="#fff" font-size="11" font-weight="bold">A: 25 km/h →</text><rect x="200" y="64" width="115" height="24" rx="5" fill="#dc2626"/><text x="208" y="80" fill="#fff" font-size="11" font-weight="bold">← B: 15 km/h</text></svg>`,
+      vtAreas: `<svg width="330" height="155" viewBox="0 0 330 155"><polygon points="60,126 60,52 175,52 250,126" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/><line x1="60" y1="126" x2="300" y2="126" stroke="#334155" stroke-width="2"/><line x1="60" y1="126" x2="60" y2="18" stroke="#334155" stroke-width="2"/><text x="12" y="56" fill="#0f172a" font-size="11">20 m/s</text><text x="165" y="143" fill="#0f172a" font-size="11">4 s</text><text x="236" y="143" fill="#0f172a" font-size="11">8 s</text></svg>`,
+      xtReturn: `<svg width="320" height="150" viewBox="0 0 320 150"><line x1="55" y1="124" x2="290" y2="124" stroke="#334155" stroke-width="2"/><line x1="55" y1="124" x2="55" y2="18" stroke="#334155" stroke-width="2"/><polyline points="55,44 150,44 255,124" fill="none" stroke="#0f766e" stroke-width="3"/><text x="64" y="34" fill="#0f172a" font-size="11">(0 s, 40 m) → (3 s, 40 m)</text><text x="175" y="112" fill="#0f172a" font-size="11">(8 s, 0 m)</text></svg>`,
+      mruaCar: `<svg width="330" height="115" viewBox="0 0 330 115"><line x1="20" y1="82" x2="310" y2="82" stroke="#334155" stroke-width="3"/><rect x="45" y="54" width="60" height="24" rx="5" fill="#1e3a8a"/><text x="35" y="34" fill="#0f172a" font-size="12" font-weight="bold">vi = 8 m/s</text><text x="145" y="34" fill="#15803d" font-size="12" font-weight="bold">a = 3 m/s²</text><text x="235" y="68" fill="#0f172a" font-size="12">t = 6 s</text></svg>`,
+      vertLaunch: `<svg width="260" height="165" viewBox="0 0 260 165"><defs><marker id="aU" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#15803d"/></marker></defs><line x1="30" y1="140" x2="230" y2="140" stroke="#334155" stroke-width="2.5"/><line x1="115" y1="136" x2="115" y2="34" stroke="#15803d" stroke-width="3" marker-end="url(#aU)"/><text x="130" y="128" fill="#0f172a" font-size="12">vi = 39,2 m/s</text><text x="130" y="42" fill="#15803d" font-size="12" font-weight="bold">t subida = ?</text></svg>`,
+      newtonBlock: `<svg width="320" height="125" viewBox="0 0 320 125"><defs><marker id="aN" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#1d4ed8"/></marker><marker id="aF" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#dc2626"/></marker></defs><line x1="20" y1="90" x2="300" y2="90" stroke="#334155" stroke-width="3"/><rect x="115" y="48" width="75" height="40" rx="5" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/><text x="132" y="73" fill="#0f172a" font-size="12" font-weight="bold">m = 5 kg</text><line x1="190" y1="68" x2="275" y2="68" stroke="#1d4ed8" stroke-width="3" marker-end="url(#aN)"/><text x="210" y="56" fill="#1d4ed8" font-size="11" font-weight="bold">F = 25 N</text><line x1="115" y1="78" x2="45" y2="78" stroke="#dc2626" stroke-width="2.5" marker-end="url(#aF)"/><text x="48" y="64" fill="#dc2626" font-size="11" font-weight="bold">f = 5 N</text></svg>`,
+      orbitEarth: `<svg width="290" height="145" viewBox="0 0 290 145"><circle cx="145" cy="72" r="28" fill="#1d4ed8"/><ellipse cx="145" cy="72" rx="95" ry="42" fill="none" stroke="#64748b" stroke-dasharray="5,4" stroke-width="2"/><circle cx="240" cy="72" r="7" fill="#dc2626"/><text x="122" y="76" fill="#fff" font-size="11" font-weight="bold">Tierra</text><text x="175" y="34" fill="#0f172a" font-size="11">r = R + h</text></svg>`
+    };
+
+    const BANK = [
+      { tipo: "Teórico", tema: "Aplicaciones humanas", pregunta: "¿Cuál ejemplo corresponde correctamente a una aplicación de la física en la salud?", opciones: ["Diagnóstico por rayos X y resonancia magnética.", "Siembra por rotación de cultivos.", "Riego por goteo en invernaderos.", "Contabilidad financiera empresarial."], correcta: 0, explicacion: "Las técnicas de imagen médica se basan en principios físicos como radiación y electromagnetismo." },
+      { tipo: "Teórico", tema: "Magnitudes del SI", pregunta: "¿Qué par asocia correctamente la magnitud derivada con su unidad del SI?", opciones: ["Fuerza — Newton (N) ; Trabajo — Joule (J).", "Peso — kilogramo (kg) ; Tiempo — minuto (min).", "Velocidad — km/h ; Masa — Newton (N).", "Temperatura — candela (cd) ; Longitud — milímetro (mm)."], correcta: 0, explicacion: "En el SI, la fuerza se mide en N y el trabajo/energía en J." },
+      { tipo: "Teórico", tema: "Escalares vs. vectoriales", pregunta: "En la ficha de un objeto se lee: masa 2,5 kg, rapidez 18 m/s, peso 24,5 N hacia abajo. ¿Cuántas son vectoriales?", opciones: ["Solo 1 (el peso).", "2 (rapidez y peso).", "Las 3.", "Ninguna."], correcta: 0, explicacion: "Masa y rapidez son escalares; el peso es una fuerza y por tanto es vectorial." },
+      { tipo: "Práctico", tema: "Suma de vectores", svg: SVG_DIAGRAMS.vecSum, pregunta: "Calcula la magnitud de la resultante de F1 = 18 N (este) y F2 = 24 N (norte).", opciones: ["30 N", "42 N", "6 N", "21 N"], correcta: 0, explicacion: "R = √(18² + 24²) = 30 N." },
+      { tipo: "Práctico", tema: "Velocidad relativa", svg: SVG_DIAGRAMS.relBikes, pregunta: "La bicicleta A va a 25 km/h al este y la B a 15 km/h al oeste. ¿Cuál es la magnitud de su velocidad relativa de acercamiento?", opciones: ["40 km/h", "10 km/h", "25 km/h", "15 km/h"], correcta: 0, explicacion: "En sentidos opuestos, la rapidez de acercamiento es 25 + 15 = 40 km/h." },
+      { tipo: "Práctico", tema: "Gráfica v-t", svg: SVG_DIAGRAMS.vtAreas, pregunta: "Calcula el desplazamiento total en el gráfico v-t (rectángulo de 0–4 s a 20 m/s más triángulo de 4–8 s).", opciones: ["120 m", "80 m", "160 m", "40 m"], correcta: 0, explicacion: "Rectángulo: 80 m; Triángulo: 40 m; Total = 120 m." },
+      { tipo: "Práctico", tema: "Gráfica x-t", svg: SVG_DIAGRAMS.xtReturn, pregunta: "En el gráfico x-t, ¿cuál es la rapidez media del tramo de regreso entre t = 3 s y t = 8 s?", opciones: ["8 m/s", "5 m/s", "40 m/s", "13,3 m/s"], correcta: 0, explicacion: "|0 - 40| / (8 - 3) = 40 / 5 = 8 m/s." },
+      { tipo: "Práctico", tema: "MRUA", svg: SVG_DIAGRAMS.mruaCar, pregunta: "Un auto acelera desde 8 m/s a 3 m/s² durante 6 s. ¿Qué velocidad final alcanza?", opciones: ["26 m/s", "18 m/s", "14 m/s", "34 m/s"], correcta: 0, explicacion: "vf = 8 + 3×6 = 26 m/s." },
+      { tipo: "Práctico", tema: "MRUA vertical", svg: SVG_DIAGRAMS.vertLaunch, pregunta: "Se lanza un cuerpo verticalmente hacia arriba a 39,2 m/s (g = 9,8 m/s²). ¿Cuánto tarda en subir?", opciones: ["4,0 s", "8,0 s", "2,0 s", "3,9 s"], correcta: 0, explicacion: "t = 39,2 / 9,8 = 4,0 s." },
+      { tipo: "Teórico", tema: "Leyes de Newton", pregunta: "La tendencia de un cuerpo a mantener su estado de reposo o MRU se conoce como:", opciones: ["Inercia (Primera ley de Newton).", "Fuerza normal.", "Aceleración centrípeta.", "Impulso gravitatorio."], correcta: 0, explicacion: "La primera ley de Newton describe la inercia." },
+      { tipo: "Teórico", tema: "Peso y masa", pregunta: "¿Por qué el peso de un astronauta cambia en la Luna pero su masa no?", opciones: ["Porque la masa es invariante y el peso depende de la gravedad local.", "Porque la Luna no tiene inercia.", "Porque el peso se mide en kilogramos.", "Porque la gravedad es mayor en la Luna."], correcta: 0, explicacion: "P = m·g; g_Luna es menor que g_Tierra, pero m no cambia." },
+      { tipo: "Práctico", tema: "Leyes de Newton", svg: SVG_DIAGRAMS.newtonBlock, pregunta: "Sobre un bloque de 5 kg actúan F = 25 N a la derecha y f = 5 N a la izquierda. ¿Cuál es su aceleración?", opciones: ["4,0 m/s² a la derecha", "6,0 m/s² a la derecha", "5,0 m/s² a la derecha", "4,0 m/s² a la izquierda"], correcta: 0, explicacion: "F_neta = 20 N ⇒ a = 20 / 5 = 4,0 m/s²." },
+      { tipo: "Teórico", tema: "Gravitación universal", pregunta: "Según la Ley de Gravitación Universal, si la distancia entre dos masas se duplica, la fuerza gravitacional:", opciones: ["Se reduce a la cuarta parte.", "Se reduce a la mitad.", "Se cuadruplica.", "No cambia."], correcta: 0, explicacion: "F es inversamente proporcional a r²; (1/2)² = 1/4." },
+      { tipo: "Teórico", tema: "Campo gravitacional", pregunta: "El campo gravitacional g de un planeta, a medida que aumenta la altura sobre su superficie:", opciones: ["Disminuye.", "Aumenta.", "Permanece constante en todo el espacio.", "Se vuelve positivo hacia afuera."], correcta: 0, explicacion: "g = GM / r² decrece al aumentar r." },
+      { tipo: "Teórico", tema: "Velocidad orbital", pregunta: "En una órbita circular estable, la velocidad orbital de un satélite depende principalmente de:", opciones: ["La masa del planeta central y el radio orbital.", "Únicamente del color del satélite.", "La temperatura interna del satélite.", "El número de paneles solares."], correcta: 0, explicacion: "v = √(GM / r)." },
+      { tipo: "Práctico", tema: "Campo gravitacional", pregunta: "Si en la superficie de un planeta g = 20 m/s², ¿cuál es el peso de una sonda de 150 kg?", opciones: ["3 000 N", "7,5 N", "150 N", "1 470 N"], correcta: 0, explicacion: "P = 150 × 20 = 3 000 N." },
+      { tipo: "Práctico", tema: "Gravitación universal", pregunta: "Si dos cuerpos se atraen con F = 40 N y una de las masas se triplica manteniendo la distancia, la nueva fuerza es:", opciones: ["120 N", "13,3 N", "40 N", "360 N"], correcta: 0, explicacion: "3 × 40 = 120 N." },
+      { tipo: "Práctico", tema: "Velocidad orbital", svg: SVG_DIAGRAMS.orbitEarth, pregunta: "Un satélite en órbita circular tiene periodo de 100 min y recorre una circunferencia de 45 000 km. ¿Cuál es su rapidez orbital aproximada?", opciones: ["7,5 km/s", "450 km/s", "4,5 km/s", "12,5 km/s"], correcta: 0, explicacion: "45 000 / 6 000 = 7,5 km/s." },
+      { tipo: "Práctico", tema: "MRU", pregunta: "Un tren mantiene 90 km/h durante 40 s. ¿Qué distancia recorre?", opciones: ["1 000 m", "3 600 m", "225 m", "500 m"], correcta: 0, explicacion: "25 × 40 = 1 000 m." },
+      { tipo: "Práctico", tema: "MRUA", pregunta: "Un móvil frena de 20 m/s a 0 m/s en 4 s. ¿Qué distancia recorre al frenar?", opciones: ["40 m", "80 m", "20 m", "10 m"], correcta: 0, explicacion: "((20 + 0)/2) × 4 = 40 m." },
+      { tipo: "Práctico", tema: "Caída libre", pregunta: "Una piedra cae desde el reposo durante 2,0 s (g = 9,8 m/s²). ¿Qué rapidez lleva al final?", opciones: ["19,6 m/s", "9,8 m/s", "39,2 m/s", "4,9 m/s"], correcta: 0, explicacion: "9,8 × 2,0 = 19,6 m/s." },
+      { tipo: "Teórico", tema: "Rozamiento", pregunta: "La fuerza de rozamiento cinético entre dos superficies en contacto:", opciones: ["Se opone al deslizamiento relativo.", "Siempre apunta en el mismo sentido del movimiento.", "Es independiente de la naturaleza de las superficies.", "Solo actúa en el vacío."], correcta: 0, explicacion: "Actúa en sentido contrario al movimiento relativo." },
+      { tipo: "Teórico", tema: "Ciencias auxiliares", pregunta: "¿Qué disciplina es clave para analizar errores de medición y registrar series de datos experimentales?", opciones: ["Estadística y matemática.", "Botánica.", "Heráldica.", "Lingüística."], correcta: 0, explicacion: "La estadística apoya el tratamiento de incertidumbres y datos." },
+      { tipo: "Práctico", tema: "Vectores: componentes", pregunta: "Un vector de 100 N forma 0° con el eje +x. Sus componentes (Fx, Fy) son:", opciones: ["Fx = 100 N ; Fy = 0 N", "Fx = 0 N ; Fy = 100 N", "Fx = -100 N ; Fy = 0 N", "Fx = 50 N ; Fy = 50 N"], correcta: 0, explicacion: "cos(0°) = 1 y sen(0°) = 0." },
+      { tipo: "Teórico", tema: "Gráfica a-t", pregunta: "En una gráfica aceleración vs. tiempo (a-t), un valor constante positivo indica:", opciones: ["Aumento uniforme de la velocidad en el sentido positivo.", "Que el cuerpo está en reposo.", "Velocidad constante negativa.", "Trayectoria circular sin aceleración."], correcta: 0, explicacion: "La velocidad crece linealmente con el tiempo." }
+    ];
+
+    function getPlayCount() { return parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10) || 0; }
+    function updateCounterUI(count, studentName) {
+      document.getElementById('header-play-count').textContent = count;
+      document.getElementById('start-play-count').textContent = count;
+      document.getElementById('current-attempt').textContent = count;
+      if (studentName) document.getElementById('active-student').textContent = studentName;
+    }
+    function enviarRegistroEnNube(estudiante, intento, evento, nota) {
+      const statusEl = document.getElementById('sync-status');
+      if (!WEBHOOK_URL) return;
+      if (statusEl) statusEl.textContent = `Registrando en "${PRACTICA_NAME}"...`;
+      fetch(WEBHOOK_URL, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ practica: PRACTICA_NAME, fecha: new Date().toISOString(), estudiante, intento, play: intento, evento, nota })
+      }).then(() => {
+        if (statusEl) statusEl.textContent = `Registro enviado a "${PRACTICA_NAME}" al pulsar Calificar práctica.`;
+      }).catch(() => {
+        if (statusEl) statusEl.textContent = 'No se pudo confirmar el envío a la hoja.';
+      });
+    }
+    function shuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    let currentQuestions = [], timerInterval = null, timeLeft = 60 * 60, submitted = false, recordSentForAttempt = false, activeStudent = 'Anónimo', activeAttempt = 0;
+
+    function formatTime(s) { return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
+    function startTimer() {
+      clearInterval(timerInterval);
+      timeLeft = 60 * 60;
+      const timerEl = document.getElementById('timer');
+      const timerBox = document.getElementById('timer-box');
+      timerBox.classList.remove('timer-warning');
+      timerEl.textContent = formatTime(timeLeft);
+      timerInterval = setInterval(() => {
+        if (submitted) return clearInterval(timerInterval);
+        timeLeft--;
+        timerEl.textContent = formatTime(timeLeft);
+        if (timeLeft <= 300) timerBox.classList.add('timer-warning');
+        if (timeLeft <= 0) { clearInterval(timerInterval); gradeQuiz(); }
+      }, 1000);
+    }
+
+    function startPracticeWithPlay() {
+      activeStudent = document.getElementById('student-name').value.trim() || 'Anónimo';
+      activeAttempt = getPlayCount() + 1;
+      localStorage.setItem(STORAGE_KEY, String(activeAttempt));
+      updateCounterUI(activeAttempt, activeStudent);
+      submitted = false; recordSentForAttempt = false;
+      document.getElementById('start-screen').style.display = 'none';
+      document.getElementById('quiz-container').style.display = 'block';
+      document.getElementById('results-panel').style.display = 'none';
+      document.getElementById('submit-btn').disabled = false;
+      currentQuestions = shuffle(BANK).map(q => ({ ...q, opcionesMezcladas: shuffle(q.opciones.map((texto, idx) => ({ texto, esCorrecta: idx === q.correcta }))) }));
+      const form = document.getElementById('quiz-form');
+      form.innerHTML = '';
+      currentQuestions.forEach((q, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        const badgeClass = q.tipo === 'Práctico' ? 'badge-prac' : 'badge-teo';
+        const diagramHtml = q.svg ? `<div class="diagram-box">${q.svg}</div>` : '';
+        const optionsHtml = q.opcionesMezcladas.map((opt, oIdx) => `<label class="option-label" id="opt-${qIdx}-${oIdx}"><input type="radio" name="q${qIdx}" value="${oIdx}" /><span>${opt.texto}</span></label>`).join('');
+        card.innerHTML = `<div class="question-header"><span class="q-number">Pregunta ${qIdx + 1} de ${currentQuestions.length}</span><div class="q-meta"><span class="topic-tag">${q.tema}</span><span class="badge ${badgeClass}">${q.tipo}</span></div></div><div class="q-text">${q.pregunta}</div>${diagramHtml}<div class="options">${optionsHtml}</div><div class="feedback" id="fb-${qIdx}"></div>`;
+        form.appendChild(card);
+      });
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function gradeQuiz() {
+      if (submitted) return;
+      submitted = true;
+      clearInterval(timerInterval);
+      document.getElementById('submit-btn').disabled = true;
+      let totalCorrect = 0, pracCorrect = 0, teoCorrect = 0;
+      currentQuestions.forEach((q, qIdx) => {
+        const selected = document.querySelector(`input[name="q${qIdx}"]:checked`);
+        const selectedIdx = selected ? parseInt(selected.value, 10) : -1;
+        const fb = document.getElementById(`fb-${qIdx}`);
+        q.opcionesMezcladas.forEach((opt, oIdx) => {
+          const label = document.getElementById(`opt-${qIdx}-${oIdx}`);
+          label.querySelector('input').disabled = true;
+          if (opt.esCorrecta) label.classList.add('correct');
+          else if (oIdx === selectedIdx) label.classList.add('incorrect');
+        });
+        const isCorrect = selectedIdx !== -1 && q.opcionesMezcladas[selectedIdx].esCorrecta;
+        if (isCorrect) { totalCorrect++; if (q.tipo === 'Práctico') pracCorrect++; else teoCorrect++; fb.className = 'feedback show ok'; fb.innerHTML = `<strong>¡Correcto!</strong> ${q.explicacion}`; }
+        else { fb.className = 'feedback show err'; fb.innerHTML = `<strong>${selectedIdx === -1 ? 'Sin responder.' : 'Incorrecto.'}</strong> ${q.explicacion}`; }
+      });
+      const pct = Math.round((totalCorrect / currentQuestions.length) * 100);
+      document.getElementById('score-text').textContent = `${totalCorrect} / ${currentQuestions.length}`;
+      document.getElementById('stat-prac').textContent = `${pracCorrect}/${PRAC_TOTAL}`;
+      document.getElementById('stat-teo').textContent = `${teoCorrect}/${TEO_TOTAL}`;
+      document.getElementById('stat-pct').textContent = `${pct}%`;
+      document.getElementById('grade-msg').textContent = pct >= 85 ? '¡Excelente dominio de los temas!' : pct >= 70 ? 'Buen trabajo. Repasa los ítems marcados en rojo.' : 'Sigue practicando: revisa las explicaciones.';
+      document.getElementById('results-panel').style.display = 'block';
+      if (!recordSentForAttempt) {
+        recordSentForAttempt = true;
+        enviarRegistroEnNube(activeStudent, activeAttempt || getPlayCount() || 1, 'CALIFICAR_PRACTICA', `Nota: ${totalCorrect}/${currentQuestions.length} (${pct}%) · Prac ${pracCorrect}/${PRAC_TOTAL} · Teo ${teoCorrect}/${TEO_TOTAL}`);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('play-btn').addEventListener('click', startPracticeWithPlay);
+    document.getElementById('replay-btn').addEventListener('click', startPracticeWithPlay);
+    document.getElementById('submit-btn').addEventListener('click', gradeQuiz);
+    activeAttempt = getPlayCount();
+    updateCounterUI(activeAttempt, activeStudent);
+  </script>
+</body>
+</html>
