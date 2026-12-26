@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Práctica 2 de Matemáticas (25 ítems) | El Profe Herlan</title>
+  <link rel="icon" href="imagine_images/302dea85-9346-4791-b65f-08988d4ec5e6.jpg" type="image/jpeg" />
+  <style>
+    :root {
+      --primary: #0d6efd;
+      --primary-dark: #0a58ca;
+      --secondary: #20c997;
+      --dark: #1a1a2e;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --border: #cbd5e1;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* Header blanco El Profe Herlan */
+    .site-header {
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+    .logo img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--primary);
+      padding: 0.25rem 0.5rem;
+    }
+    #main-nav ul {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      align-items: center;
+    }
+    #main-nav a {
+      font-weight: 500;
+      color: #333;
+      transition: color 0.25s;
+    }
+    #main-nav a:hover { color: var(--primary); }
+    .btn-wa {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.65rem 1.35rem;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: background 0.25s;
+      white-space: nowrap;
+    }
+    .btn-wa:hover { background: var(--primary-dark); }
+
+    /* Barra de práctica */
+    .practice-bar {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #fff;
+      padding: 14px 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+    }
+    .practice-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .practice-bar h1 { font-size: 1.15rem; font-weight: 700; }
+    .practice-bar p { font-size: 0.86rem; opacity: 0.92; }
+    .header-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .counter-pill, .timer-box {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 10px;
+      padding: 6px 14px;
+      text-align: center;
+      min-width: 118px;
+    }
+    .counter-pill span, .timer-box span {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.9;
+    }
+    .counter-pill strong { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+    .timer-box strong { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+    .timer-warning {
+      background: #dc2626 !important;
+      border-color: #fecaca !important;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    main {
+      max-width: 960px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    #start-screen {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    #start-screen h2 { color: #1e3a8a; font-size: 1.65rem; margin-bottom: 10px; }
+    #start-screen p { color: var(--muted); max-width: 620px; margin: 0 auto 20px; }
+    .student-input-wrap { max-width: 380px; margin: 0 auto 18px; }
+    .student-input-wrap input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      text-align: center;
+    }
+    .plays-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-weight: 700;
+      margin-bottom: 22px;
+      font-size: 0.98rem;
+    }
+    .btn-play {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      font-size: 1.15rem;
+      padding: 14px 36px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(21, 128, 61, 0.3);
+    }
+
+    #quiz-container { display: none; }
+    .info-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    .badge-prac { background: #dbeafe; color: #1e40af; }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .q-number { font-weight: 700; color: #1e3a8a; font-size: 0.95rem; }
+    .q-meta { display: flex; gap: 6px; align-items: center; }
+    .topic-tag {
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .q-text { font-size: 1rem; margin-bottom: 12px; font-weight: 500; }
+    .options { display: grid; gap: 8px; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .option-label:hover { background: #eff6ff; border-color: #3b82f6; }
+    .option-label input[type="radio"] { margin-top: 3px; accent-color: #1e3a8a; }
+    .option-label.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); font-weight: 600; }
+    .option-label.incorrect { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+
+    .feedback { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 0.88rem; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--success-bg); color: #14532d; border-left: 4px solid var(--success); }
+    .feedback.err { background: var(--danger-bg); color: #7f1d1d; border-left: 4px solid var(--danger); }
+
+    .actions { display: flex; gap: 12px; justify-content: center; margin: 28px 0; flex-wrap: wrap; }
+    .actions button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: #1e3a8a; color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+
+    #results-panel {
+      display: none;
+      background: var(--card);
+      border: 2px solid #1e3a8a;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    #results-panel h2 { color: #1e3a8a; margin-bottom: 8px; }
+    .score-big { font-size: 2.5rem; font-weight: 800; margin: 10px 0; }
+    .stats-grid { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 14px; }
+    .stat-box { background: var(--bg); padding: 10px 18px; border-radius: 10px; font-size: 0.9rem; }
+    .sync-status { margin-top: 12px; font-size: 0.88rem; color: var(--muted); }
+
+    /* Contacto + Footer */
+    .contact {
+      text-align: center;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      padding: 4rem 1.5rem;
+    }
+    .contact h2 { font-size: 2.2rem; margin-bottom: 0.6rem; }
+    .contact .btn-contact {
+      display: inline-block;
+      background: #fff;
+      color: var(--primary);
+      padding: 0.8rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 700;
+      margin-top: 1.25rem;
+    }
+    footer {
+      background: var(--dark);
+      color: #aaa;
+      text-align: center;
+      padding: 1.75rem 1rem;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .hamburger { display: block; }
+      #main-nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.12);
+        padding: 1rem 1.5rem;
+      }
+      #main-nav.open { display: block; }
+      #main-nav ul { flex-direction: column; align-items: flex-start; gap: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav">
+      <a href="index.html" class="logo">
+        <img src="imagine_images/302dea85-9346-4791-b65f-08988d4ec5e6.jpg" alt="Logo El Profe Herlan" />
+        El Profe Herlan
+      </a>
+      <button type="button" class="hamburger" id="hamburger" aria-label="Menú">☰</button>
+      <nav id="main-nav">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="index.html#servicios">Servicios</a></li>
+          <li><a href="estudiantes.html">Estudiantes</a></li>
+          <li><a href="pizarra.html">Pizarra</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <a href="https://wa.me/50672237728" class="btn-wa" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </header>
+
+  <div class="practice-bar">
+    <div class="practice-bar-inner">
+      <div>
+        <h1>Práctica 2 de Matemáticas — Traslaciones de circunferencias (25 ítems)</h1>
+        <p>Cambio de centro (h, k) con radio invariante · PNE 2026</p>
+      </div>
+      <div class="header-controls">
+        <div class="counter-pill">
+          <span>Ingresos (Play)</span>
+          <strong id="header-play-count">0</strong>
+        </div>
+        <div class="timer-box" id="timer-box">
+          <span>Tiempo restante</span>
+          <strong id="timer">60:00</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="start-screen">
+      <h2>Listo para iniciar la Práctica 2</h2>
+      <p>
+        Al presionar <strong>Play</strong> se mezclarán las 25 preguntas y sus opciones, y comenzará el temporizador de 60 minutos. Al pulsar <strong>Calificar práctica</strong> se enviarán tus datos (<strong>Fecha, Estudiante, Intendo_Play, Evento, Nota</strong>) a Google Sheets en la pestaña <strong>Practica 2 Mate</strong>.
+      </p>
+      <div class="student-input-wrap">
+        <input type="text" id="student-name" placeholder="Nombre del estudiante (opcional)" />
+      </div>
+      <div class="plays-banner">
+        Veces que has presionado Play: <span id="start-play-count">0</span>
+      </div>
+      <div>
+        <button type="button" class="btn-play" id="play-btn">▶ Play</button>
+      </div>
+    </section>
+
+    <section id="quiz-container">
+      <div class="info-bar">
+        <div>
+          <strong>Intento #<span id="current-attempt">0</span></strong> · Estudiante: <span id="active-student">Anónimo</span>
+        </div>
+        <div class="badges">
+          <span class="badge badge-prac">25 Ítems · Traslaciones</span>
+        </div>
+      </div>
+
+      <div id="results-panel">
+        <h2>Resultados de la Práctica 2</h2>
+        <div class="score-big" id="score-text">0 / 25</div>
+        <p id="grade-msg"></p>
+        <div class="stats-grid">
+          <div class="stat-box"><strong>Correctas:</strong> <span id="stat-ok">0/25</span></div>
+          <div class="stat-box"><strong>Porcentaje:</strong> <span id="stat-pct">0%</span></div>
+        </div>
+        <p class="sync-status" id="sync-status"></p>
+      </div>
+
+      <form id="quiz-form"></form>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="submit-btn">Calificar práctica</button>
+        <button type="button" class="btn-secondary" id="replay-btn">▶ Play de nuevo (nuevo orden)</button>
+      </div>
+    </section>
+  </main>
+
+  <section id="contacto" class="contact">
+    <div class="container">
+      <h2>¿Listo para empezar?</h2>
+      <p>Escríbeme por WhatsApp y cuéntame qué necesitas. ¡Te ayudo a lograr tus metas!</p>
+      <a href="https://wa.me/50672237728" class="btn-contact" target="_blank" rel="noopener">Contactar por WhatsApp</a>
+      <p style="margin-top:1rem; opacity:.92;">WhatsApp: 7223-7728 | Presencial Cartago Centro • Tutorías Virtuales</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 El Profe Herlan | Matemáticas y Física-Mate • Cartago, Costa Rica</p>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('main-nav');
+    hamburger.addEventListener('click', () => navMenu.classList.toggle('open'));
+    document.querySelectorAll('#main-nav a').forEach(link => {
+      link.addEventListener('click', () => navMenu.classList.remove('open'));
+    });
+
+    const PRACTICA_NAME = 'Practica 2';
+    const STORAGE_KEY = 'herlan_mate_practica_1_play_count';
+    const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbx5Vz2dVpIgtqDJwRTEx7eL9tQI2Ao-T28nh9tBK8wevWNeo6fEgiBwA9inpeVJYpfIwQ/exec';
+
+    const BANK = [
+      { tema: "Desplazamiento básico", pregunta: "Traslade (x - 2)² + (y + 3)² = 16 cuatro unidades a la derecha y dos hacia abajo.", opciones: ["(x - 6)² + (y + 5)² = 16", "(x + 2)² + (y - 1)² = 16", "(x - 6)² + (y + 5)² = 36", "(x - 2)² + (y + 3)² = 16"], correcta: 0, explicacion: "Centro inicial (2, -3) + (4, -2) = (6, -5); el radio r = 4 no cambia." },
+      { tema: "Vector de traslación", pregunta: "Una circunferencia con centro C(-1, 5) y radio 3 se traslada según v = (-3, -4). ¿Cuál es su nueva ecuación?", opciones: ["(x + 4)² + (y - 1)² = 9", "(x - 4)² + (y + 1)² = 9", "(x + 4)² + (y - 1)² = 3", "(x + 2)² + (y - 9)² = 9"], correcta: 0, explicacion: "C' = (-1 - 3, 5 - 4) = (-4, 1); r² = 9." },
+      { tema: "Traslación horizontal", pregunta: "Traslade x² + y² = 25 cinco unidades a la derecha.", opciones: ["(x - 5)² + y² = 25", "(x + 5)² + y² = 25", "x² + (y - 5)² = 25", "(x - 5)² + y² = 50"], correcta: 0, explicacion: "C(0, 0) + (5, 0) = (5, 0); radio invariante." },
+      { tema: "Traslación vertical", pregunta: "Traslade (x + 4)² + (y + 6)² = 36 siete unidades hacia arriba.", opciones: ["(x + 4)² + (y - 1)² = 36", "(x - 4)² + (y - 1)² = 36", "(x + 4)² + (y + 13)² = 36", "(x + 4)² + (y - 1)² = 49"], correcta: 0, explicacion: "C(-4, -6) + (0, 7) = (-4, 1); r² = 36." },
+      { tema: "Regreso al origen", pregunta: "Traslade (x - 7)² + (y - 2)² = 49 con el vector v = (-7, -2).", opciones: ["x² + y² = 49", "(x - 14)² + (y - 4)² = 49", "x² + y² = 7", "(x + 7)² + (y + 2)² = 49"], correcta: 0, explicacion: "C(7, 2) + (-7, -2) = (0, 0); r² = 49." },
+      { tema: "Vector de traslación", pregunta: "Traslade (x + 5)² + (y - 1)² = 16 según v = (8, -3).", opciones: ["(x - 3)² + (y + 2)² = 16", "(x + 13)² + (y + 2)² = 16", "(x - 3)² + (y - 4)² = 16", "(x - 3)² + (y + 2)² = 4"], correcta: 0, explicacion: "C(-5, 1) + (8, -3) = (3, -2); r² = 16." },
+      { tema: "Vector de traslación", pregunta: "Traslade (x - 3)² + (y - 8)² = 4 según v = (-6, -5).", opciones: ["(x + 3)² + (y - 3)² = 4", "(x - 9)² + (y - 13)² = 4", "(x + 3)² + (y + 3)² = 4", "(x + 3)² + (y - 3)² = 16"], correcta: 0, explicacion: "C(3, 8) + (-6, -5) = (-3, 3); r² = 4." },
+      { tema: "Vector de traslación", pregunta: "Traslade x² + (y + 4)² = 81 según v = (2, 9).", opciones: ["(x - 2)² + (y - 5)² = 81", "(x + 2)² + (y + 13)² = 81", "(x - 2)² + (y + 5)² = 81", "(x - 2)² + (y - 5)² = 9"], correcta: 0, explicacion: "C(0, -4) + (2, 9) = (2, 5); r² = 81." },
+      { tema: "Vector de traslación", pregunta: "Traslade (x + 8)² + (y + 2)² = 100 según v = (5, 6).", opciones: ["(x + 3)² + (y - 4)² = 100", "(x - 13)² + (y - 8)² = 100", "(x + 3)² + (y + 4)² = 100", "(x + 3)² + (y - 4)² = 10"], correcta: 0, explicacion: "C(-8, -2) + (5, 6) = (-3, 4); r² = 100." },
+      { tema: "Vector de traslación", pregunta: "Traslade (x - 6)² + (y + 7)² = 13 según v = (-2, 4).", opciones: ["(x - 4)² + (y + 3)² = 13", "(x - 8)² + (y + 11)² = 13", "(x + 4)² + (y - 3)² = 13", "(x - 4)² + (y + 3)² = 169"], correcta: 0, explicacion: "C(6, -7) + (-2, 4) = (4, -3); r² = 13." },
+      { tema: "Hallar el vector", pregunta: "El centro de una circunferencia pasa de (1, 2) a (6, 8). ¿Cuál es el vector de traslación?", opciones: ["v = (5, 6)", "v = (-5, -6)", "v = (7, 10)", "v = (5, -6)"], correcta: 0, explicacion: "v = (6 - 1, 8 - 2) = (5, 6)." },
+      { tema: "Hallar el vector", pregunta: "El centro pasa de (-3, 4) a (-1, 3). ¿Cuál es el vector de traslación?", opciones: ["v = (2, -1)", "v = (-4, 7)", "v = (-2, 1)", "v = (2, 1)"], correcta: 0, explicacion: "v = (-1 - (-3), 3 - 4) = (2, -1)." },
+      { tema: "Hallar el vector", pregunta: "El centro pasa de (0, -5) a (-6, -10). ¿Cuál es el vector de traslación?", opciones: ["v = (-6, -5)", "v = (6, 5)", "v = (-6, -15)", "v = (0, -5)"], correcta: 0, explicacion: "v = (-6 - 0, -10 - (-5)) = (-6, -5)." },
+      { tema: "Hallar el vector", pregunta: "El centro pasa de (8, -1) a (16, 4). ¿Cuál es el vector de traslación?", opciones: ["v = (8, 5)", "v = (24, 3)", "v = (-8, -5)", "v = (8, -5)"], correcta: 0, explicacion: "v = (16 - 8, 4 - (-1)) = (8, 5)." },
+      { tema: "Hallar el vector", pregunta: "El centro pasa de (-7, -3) a (-6, -11). ¿Cuál es el vector de traslación?", opciones: ["v = (1, -8)", "v = (-13, -14)", "v = (-1, 8)", "v = (1, 8)"], correcta: 0, explicacion: "v = (-6 - (-7), -11 - (-3)) = (1, -8)." },
+      { tema: "Control de signos", pregunta: "Traslade (x - 4)² + (y + 2)² = 25 tres unidades a la izquierda.", opciones: ["(x - 1)² + (y + 2)² = 25", "(x - 7)² + (y + 2)² = 25", "(x - 1)² + (y + 2)² = 16", "(x + 1)² + (y + 2)² = 25"], correcta: 0, explicacion: "C(4, -2) + (-3, 0) = (1, -2); r² = 25." },
+      { tema: "Control de signos", pregunta: "Traslade (x + 2)² + (y + 6)² = 64 seis unidades a la derecha y tres arriba.", opciones: ["(x - 4)² + (y + 3)² = 64", "(x + 8)² + (y + 9)² = 64", "(x - 4)² + (y - 3)² = 64", "(x - 4)² + (y + 3)² = 8"], correcta: 0, explicacion: "C(-2, -6) + (6, 3) = (4, -3); r² = 64." },
+      { tema: "Control de signos", pregunta: "Traslade (x - 5)² + y² = 18 cinco a la izquierda y cuatro arriba.", opciones: ["x² + (y - 4)² = 18", "(x - 10)² + (y + 4)² = 18", "x² + (y + 4)² = 18", "x² + (y - 4)² = 324"], correcta: 0, explicacion: "C(5, 0) + (-5, 4) = (0, 4); r² = 18." },
+      { tema: "Control de signos", pregunta: "Traslade (x + 9)² + (y - 7)² = 121 tres a la derecha y siete abajo.", opciones: ["(x + 6)² + y² = 121", "(x + 12)² + (y - 14)² = 121", "(x - 6)² + y² = 121", "(x + 6)² + y² = 11"], correcta: 0, explicacion: "C(-9, 7) + (3, -7) = (-6, 0); r² = 121." },
+      { tema: "Radio invariante", pregunta: "Traslade (x - 2)² + (y - 3)² = 1 con v = (-4, -5).", opciones: ["(x + 2)² + (y + 2)² = 1", "(x - 6)² + (y - 8)² = 1", "(x + 2)² + (y + 2)² = 81", "(x + 2)² + (y - 2)² = 1"], correcta: 0, explicacion: "C(2, 3) + (-4, -5) = (-2, -2); 1² = 1." },
+      { tema: "Problema PNE", pregunta: "Una antena con alcance (x - 1)² + (y + 4)² = 144 se reubica 5 km al oeste y 3 km al norte. Nueva ecuación:", opciones: ["(x + 4)² + (y + 1)² = 144", "(x - 6)² + (y + 7)² = 144", "(x + 4)² + (y + 1)² = 12", "(x - 4)² + (y - 1)² = 144"], correcta: 0, explicacion: "C(1, -4) + (-5, 3) = (-4, -1); alcance r = 12 se mantiene." },
+      { tema: "Problema PNE", pregunta: "Una circunferencia de centro (4, -4) y radio 4 se traslada con v = (-6, 5). Nueva ecuación:", opciones: ["(x + 2)² + (y - 1)² = 16", "(x - 2)² + (y + 1)² = 16", "(x + 2)² + (y - 1)² = 4", "(x + 10)² + (y + 9)² = 16"], correcta: 0, explicacion: "C(4, -4) + (-6, 5) = (-2, 1); r² = 16." },
+      { tema: "Problema PNE", pregunta: "Si (x - 4)² + (y - 2)² = 9 se traslada con v = (-6, 5), ¿cuál es el nuevo centro?", opciones: ["(-2, 7)", "(10, -3)", "(2, -7)", "(-2, -3)"], correcta: 0, explicacion: "C'(4 - 6, 2 + 5) = (-2, 7)." },
+      { tema: "Problema PNE", pregunta: "Traslade (x + 3)² + (y - 2)² = 36 siete a la derecha y seis abajo.", opciones: ["(x - 4)² + (y + 4)² = 36", "(x + 10)² + (y - 8)² = 36", "(x - 4)² + (y + 4)² = 6", "(x - 4)² + (y - 4)² = 36"], correcta: 0, explicacion: "C(-3, 2) + (7, -6) = (4, -4); r² = 36." },
+      { tema: "Problema PNE", pregunta: "Traslade x² + (y - 6)² = 25 cuatro a la izquierda y diez abajo.", opciones: ["(x + 4)² + (y + 4)² = 25", "(x - 4)² + (y - 16)² = 25", "(x + 4)² + (y + 4)² = 5", "(x + 4)² + (y - 4)² = 25"], correcta: 0, explicacion: "C(0, 6) + (-4, -10) = (-4, -4); r² = 25." }
+    ];
+
+    function getPlayCount() {
+      return parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10) || 0;
+    }
+
+    function updateCounterUI(count, studentName) {
+      document.getElementById('header-play-count').textContent = count;
+      document.getElementById('start-play-count').textContent = count;
+      document.getElementById('current-attempt').textContent = count;
+      if (studentName) document.getElementById('active-student').textContent = studentName;
+    }
+
+    function enviarRegistroEnNube(estudiante, intento, evento, nota) {
+      const statusEl = document.getElementById('sync-status');
+      if (!WEBHOOK_URL) return;
+      if (statusEl) statusEl.textContent = `Registrando en "${PRACTICA_NAME}"...`;
+      fetch(WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          practica: PRACTICA_NAME,
+          fecha: new Date().toISOString(),
+          estudiante,
+          Intendo_Play: intento,
+          intento,
+          play: intento,
+          evento,
+          nota
+        })
+      }).then(() => {
+        if (statusEl) statusEl.textContent = `Registro enviado a "${PRACTICA_NAME}" al pulsar Calificar práctica.`;
+      }).catch(() => {
+        if (statusEl) statusEl.textContent = 'No se pudo confirmar el envío a la hoja.';
+      });
+    }
+
+    function shuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    let currentQuestions = [], timerInterval = null, timeLeft = 60 * 60, submitted = false, recordSentForAttempt = false, activeStudent = 'Anónimo', activeAttempt = 0;
+
+    function formatTime(s) {
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timeLeft = 60 * 60;
+      const timerEl = document.getElementById('timer');
+      const timerBox = document.getElementById('timer-box');
+      timerBox.classList.remove('timer-warning');
+      timerEl.textContent = formatTime(timeLeft);
+      timerInterval = setInterval(() => {
+        if (submitted) return clearInterval(timerInterval);
+        timeLeft--;
+        timerEl.textContent = formatTime(timeLeft);
+        if (timeLeft <= 300) timerBox.classList.add('timer-warning');
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          gradeQuiz();
+        }
+      }, 1000);
+    }
+
+    function startPracticeWithPlay() {
+      activeStudent = document.getElementById('student-name').value.trim() || 'Anónimo';
+      activeAttempt = getPlayCount() + 1;
+      localStorage.setItem(STORAGE_KEY, String(activeAttempt));
+      updateCounterUI(activeAttempt, activeStudent);
+      submitted = false;
+      recordSentForAttempt = false;
+      document.getElementById('start-screen').style.display = 'none';
+      document.getElementById('quiz-container').style.display = 'block';
+      document.getElementById('results-panel').style.display = 'none';
+      document.getElementById('submit-btn').disabled = false;
+
+      currentQuestions = shuffle(BANK).map(q => ({
+        ...q,
+        opcionesMezcladas: shuffle(q.opciones.map((texto, idx) => ({ texto, esCorrecta: idx === q.correcta })))
+      }));
+
+      const form = document.getElementById('quiz-form');
+      form.innerHTML = '';
+      currentQuestions.forEach((q, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        const optionsHtml = q.opcionesMezcladas.map((opt, oIdx) =>
+          `<label class="option-label" id="opt-${qIdx}-${oIdx}"><input type="radio" name="q${qIdx}" value="${oIdx}" /><span>${opt.texto}</span></label>`
+        ).join('');
+        card.innerHTML = `
+          <div class="question-header">
+            <span class="q-number">Pregunta ${qIdx + 1} de ${currentQuestions.length}</span>
+            <div class="q-meta">
+              <span class="topic-tag">${q.tema}</span>
+            </div>
+          </div>
+          <div class="q-text">${q.pregunta}</div>
+          <div class="options">${optionsHtml}</div>
+          <div class="feedback" id="fb-${qIdx}"></div>
+        `;
+        form.appendChild(card);
+      });
+
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function gradeQuiz() {
+      if (submitted) return;
+      submitted = true;
+      clearInterval(timerInterval);
+      document.getElementById('submit-btn').disabled = true;
+
+      let totalCorrect = 0;
+      currentQuestions.forEach((q, qIdx) => {
+        const selected = document.querySelector(`input[name="q${qIdx}"]:checked`);
+        const selectedIdx = selected ? parseInt(selected.value, 10) : -1;
+        const fb = document.getElementById(`fb-${qIdx}`);
+        q.opcionesMezcladas.forEach((opt, oIdx) => {
+          const label = document.getElementById(`opt-${qIdx}-${oIdx}`);
+          label.querySelector('input').disabled = true;
+          if (opt.esCorrecta) label.classList.add('correct');
+          else if (oIdx === selectedIdx) label.classList.add('incorrect');
+        });
+        const isCorrect = selectedIdx !== -1 && q.opcionesMezcladas[selectedIdx].esCorrecta;
+        if (isCorrect) {
+          totalCorrect++;
+          fb.className = 'feedback show ok';
+          fb.innerHTML = `<strong>¡Correcto!</strong> ${q.explicacion}`;
+        } else {
+          fb.className = 'feedback show err';
+          fb.innerHTML = `<strong>${selectedIdx === -1 ? 'Sin responder.' : 'Incorrecto.'}</strong> ${q.explicacion}`;
+        }
+      });
+
+      const pct = Math.round((totalCorrect / currentQuestions.length) * 100);
+      document.getElementById('score-text').textContent = `${totalCorrect} / ${currentQuestions.length}`;
+      document.getElementById('stat-ok').textContent = `${totalCorrect}/${currentQuestions.length}`;
+      document.getElementById('stat-pct').textContent = `${pct}%`;
+      document.getElementById('grade-msg').textContent = pct >= 85
+        ? '¡Excelente dominio de traslaciones de circunferencias!'
+        : pct >= 70
+          ? 'Buen trabajo. Repasa los ítems marcados en rojo.'
+          : 'Sigue practicando: revisa el desplazamiento del centro y el radio invariante.';
+      document.getElementById('results-panel').style.display = 'block';
+
+      if (!recordSentForAttempt) {
+        recordSentForAttempt = true;
+        enviarRegistroEnNube(
+          activeStudent,
+          activeAttempt || getPlayCount() || 1,
+          'CALIFICAR_PRACTICA',
+          `Nota: ${totalCorrect}/${currentQuestions.length} (${pct}%)`
+        );
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('play-btn').addEventListener('click', startPracticeWithPlay);
+    document.getElementById('replay-btn').addEventListener('click', startPracticeWithPlay);
+    document.getElementById('submit-btn').addEventListener('click', gradeQuiz);
+
+    activeAttempt = getPlayCount();
+    updateCounterUI(activeAttempt, activeStudent);
+  </script>
+</body>
+</html>
