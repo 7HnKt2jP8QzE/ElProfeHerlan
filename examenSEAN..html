@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio Interactivo: El mundo espiritual (SEAN)</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Animaciones suaves para transiciones de tarjetas y retroalimentación */
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Encabezado principal -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-10 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+                <h1 class="text-xl sm:text-2xl font-bold text-indigo-700 leading-tight">
+                    El mundo espiritual
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-500">
+                    Práctica interactiva • Estudios del SEAN
+                </p>
+            </div>
+
+            <!-- Controles rápidos: Selector de prueba y botón de mezclar -->
+            <div class="flex flex-wrap items-center gap-2">
+                <label for="topic-select" class="sr-only">Seleccionar prueba</label>
+                <select id="topic-select" class="text-sm bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-xl px-3 py-2 font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition cursor-pointer">
+                    <option value="Todas">Todas las pruebas (50)</option>
+                    <option value="Prueba 1">Prueba 1 (10)</option>
+                    <option value="Prueba 2A">Prueba 2A (8)</option>
+                    <option value="Prueba 2B">Prueba 2B (6)</option>
+                    <option value="Prueba 3A">Prueba 3A (4)</option>
+                    <option value="Prueba 3B">Prueba 3B (6)</option>
+                    <option value="Prueba 4A">Prueba 4A (5)</option>
+                    <option value="Prueba 4B">Prueba 4B (5)</option>
+                    <option value="Prueba 5">Prueba 5 (6)</option>
+                </select>
+
+                <button id="shuffle-btn" type="button" title="Mezclar el orden de las preguntas" class="inline-flex items-center gap-1.5 text-sm bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-xl px-3 py-2 font-medium transition active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+                    </svg>
+                    <span>Mezclar</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="flex-1 w-full max-w-3xl mx-auto px-4 py-6 sm:py-8">
+
+        <!-- Vista de Quiz -->
+        <section id="quiz-view" class="fade-in">
+            <!-- Barra de estado y progreso -->
+            <div class="mb-5">
+                <div class="flex items-center justify-between text-sm font-medium text-slate-600 mb-2">
+                    <div class="flex items-center gap-2">
+                        <span id="question-counter">Pregunta 1 de 50</span>
+                        <span id="review-badge" class="hidden text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">Repaso de errores</span>
+                    </div>
+                    <span id="score-counter" class="text-indigo-700 font-semibold">Aciertos: 0</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 2%;"></div>
+                </div>
+            </div>
+
+            <!-- Tarjeta de la pregunta -->
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-8">
+                <!-- Etiqueta del tema -->
+                <div class="flex items-center justify-between mb-4">
+                    <span id="topic-badge" class="inline-block text-xs font-semibold uppercase tracking-wider bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full">
+                        Prueba 1
+                    </span>
+                </div>
+
+                <!-- Enunciado de la pregunta -->
+                <h2 id="question-text" class="text-lg sm:text-xl font-semibold text-slate-900 leading-snug mb-6">
+                    Cargando pregunta...
+                </h2>
+
+                <!-- Contenedor de opciones -->
+                <div id="options-container" class="flex flex-col gap-3">
+                    <!-- Los botones se generan dinámicamente con JavaScript -->
+                </div>
+
+                <!-- Caja de retroalimentación inmediata -->
+                <div id="feedback-box" class="hidden mt-6 p-4 rounded-xl border text-sm sm:text-base fade-in">
+                    <p id="feedback-title" class="font-bold mb-1"></p>
+                    <p id="feedback-text" class="text-slate-700 leading-relaxed"></p>
+                </div>
+
+                <!-- Pie de la tarjeta con botón Siguiente -->
+                <div class="mt-6 flex items-center justify-end">
+                    <button id="next-btn" type="button" class="hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-xl shadow-sm transition active:scale-95">
+                        <span>Siguiente pregunta</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vista de Resultados Finales -->
+        <section id="results-view" class="hidden fade-in">
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-10 text-center">
+                <div id="result-emoji" class="text-5xl mb-3">🎉</div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">
+                    ¡Práctica completada!
+                </h2>
+                <p id="result-message" class="text-slate-600 mb-6 max-w-md mx-auto">
+                    Has terminado este repaso del cuaderno "El mundo espiritual".
+                </p>
+
+                <!-- Resumen numérico -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-md mx-auto mb-8">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 sm:p-4">
+                        <div id="res-score" class="text-2xl sm:text-3xl font-bold text-indigo-700">0/0</div>
+                        <div class="text-xs text-slate-500 mt-1">Aciertos</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 sm:p-4">
+                        <div id="res-percent" class="text-2xl sm:text-3xl font-bold text-emerald-600">0%</div>
+                        <div class="text-xs text-slate-500 mt-1">Porcentaje</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 sm:p-4">
+                        <div id="res-wrong" class="text-2xl sm:text-3xl font-bold text-rose-600">0</div>
+                        <div class="text-xs text-slate-500 mt-1">Errores</div>
+                    </div>
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button id="restart-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-xl shadow-sm transition active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        <span>Reiniciar Quiz</span>
+                    </button>
+
+                    <button id="review-errors-btn" type="button" class="hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-xl shadow-sm transition active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span>Repasar errores</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="text-center text-xs text-slate-400 py-5 px-4">
+        Material de estudio basado en las pruebas de <em>El mundo espiritual</em> — SEAN.
+    </footer>
+
+    <script>
+        /**
+         * Banco completo de 50 preguntas de selección única
+         * organizadas por prueba del cuaderno "El mundo espiritual" (SEAN).
+         */
+        const QUESTION_BANK = [
+            // --- PRUEBA 1 (10 preguntas) ---
+            {
+                id: 1,
+                topic: "Prueba 1",
+                question: "¿Quién creó el mundo?",
+                options: ["Dios", "Los ángeles", "El ser humano", "La naturaleza"],
+                answer: 0,
+                explanation: "Dios es el único Creador de todas las cosas, visibles e invisibles."
+            },
+            {
+                id: 2,
+                topic: "Prueba 1",
+                question: "¿Qué versículo enseña que en el principio Dios creó los cielos y la tierra?",
+                options: ["Génesis 1:1", "Juan 1:1", "Salmos 23:1", "Apocalipsis 1:1"],
+                answer: 0,
+                explanation: "Génesis 1:1 afirma: «En el principio creó Dios los cielos y la tierra»."
+            },
+            {
+                id: 3,
+                topic: "Prueba 1",
+                question: "En el principio Dios creó:",
+                options: [
+                    "Solamente el mundo visible y físico",
+                    "Solamente el mundo invisible y espiritual",
+                    "Ambos: el mundo visible/físico y el invisible/espiritual",
+                    "Ninguno de los dos"
+                ],
+                answer: 2,
+                explanation: "La Biblia enseña que Dios creó tanto lo material como lo espiritual."
+            },
+            {
+                id: 4,
+                topic: "Prueba 1",
+                question: "¿Qué versículo afirma que Dios vio todo lo que había hecho y era bueno en gran manera?",
+                options: ["Génesis 1:31", "Génesis 3:1", "Éxodo 20:1", "Salmos 19:1"],
+                answer: 0,
+                explanation: "Génesis 1:31 resume el sexto día destacando la bondad de toda la creación."
+            },
+            {
+                id: 5,
+                topic: "Prueba 1",
+                question: "Los seres humanos pertenecemos a:",
+                options: [
+                    "Solamente al mundo visible y físico",
+                    "Solamente al mundo invisible y espiritual",
+                    "Ambos: al mundo físico y al espiritual",
+                    "Al mundo angélico"
+                ],
+                answer: 2,
+                explanation: "A diferencia de animales y ángeles, los humanos tenemos tanto cuerpo físico como espíritu."
+            },
+            {
+                id: 6,
+                topic: "Prueba 1",
+                question: "¿A quiénes nombró Dios originalmente para gobernar sobre la tierra?",
+                options: ["A los ángeles", "A los seres humanos", "A los profetas", "A las estrellas"],
+                answer: 1,
+                explanation: "Dios delegó en el ser humano la mayordomía y gobierno sobre la tierra."
+            },
+            {
+                id: 7,
+                topic: "Prueba 1",
+                question: "¿Ante quién es responsable el hombre por su gobierno sobre la tierra?",
+                options: ["Ante la naturaleza", "Ante los ángeles", "Ante Dios", "Ante sí mismo"],
+                answer: 2,
+                explanation: "Como mayordomos de la creación, rendimos cuentas directamente ante Dios."
+            },
+            {
+                id: 8,
+                topic: "Prueba 1",
+                question: "¿Qué son los ángeles?",
+                options: [
+                    "Personas que han muerto",
+                    "Seres espirituales y mensajeros que sirven a Dios",
+                    "Dioses menores que merecen adoración",
+                    "Fuerzas impersonales del universo"
+                ],
+                answer: 1,
+                explanation: "Los ángeles son seres espirituales creados por Dios y mensajeros a su servicio."
+            },
+            {
+                id: 9,
+                topic: "Prueba 1",
+                question: "¿A quiénes sirven los ángeles?",
+                options: [
+                    "Solamente a los seres humanos",
+                    "Solamente a otros ángeles",
+                    "Tanto a los humanos como a Dios",
+                    "A los reyes de la tierra"
+                ],
+                answer: 2,
+                explanation: "Sirven a Dios obedeciendo sus órdenes y también asisten a los seres humanos."
+            },
+            {
+                id: 10,
+                topic: "Prueba 1",
+                question: "¿Por qué no se debe adorar a los ángeles?",
+                options: [
+                    "Porque no existen realmente",
+                    "Porque solo corresponde adorar a Dios y ellos son criaturas como nosotros",
+                    "Porque solo escuchan a los profetas",
+                    "Porque viven muy lejos"
+                ],
+                answer: 1,
+                explanation: "La adoración es exclusiva de Dios; los ángeles son seres creados igual que nosotros."
+            },
+
+            // --- PRUEBA 2A (8 preguntas) ---
+            {
+                id: 11,
+                topic: "Prueba 2A",
+                question: "¿Dónde apareció primero el mal?",
+                options: [
+                    "En el huerto del Edén",
+                    "En el mundo espiritual",
+                    "En el corazón de los animales",
+                    "En el mar"
+                ],
+                answer: 1,
+                explanation: "El mal tuvo su origen en el mundo espiritual antes de entrar en la tierra."
+            },
+            {
+                id: 12,
+                topic: "Prueba 2A",
+                question: "¿Cuál fue el primer ángel en pecar, cuyo nombre significa 'adversario'?",
+                options: ["Gabriel", "Miguel", "Satanás", "Apolión"],
+                answer: 2,
+                explanation: "Satanás fue el primer ángel en rebelarse contra Dios; su nombre significa «adversario»."
+            },
+            {
+                id: 13,
+                topic: "Prueba 2A",
+                question: "¿Cuál fue el primer pecado de Satanás?",
+                options: ["La mentira", "El orgullo", "La pereza", "El robo"],
+                answer: 1,
+                explanation: "El orgullo llevó a Satanás a querer exaltarse por encima de Dios."
+            },
+            {
+                id: 14,
+                topic: "Prueba 2A",
+                question: "¿A dónde fue echado Satanás cuando cayó del cielo?",
+                options: ["Al fondo del mar", "A la tierra", "A las estrellas", "Al desierto de Sinaí"],
+                answer: 1,
+                explanation: "Cuando fue expulsado del cielo junto con los ángeles caídos, vino a la tierra."
+            },
+            {
+                id: 15,
+                topic: "Prueba 2A",
+                question: "¿Por qué se le llama a Satanás 'dios de este siglo'?",
+                options: [
+                    "Porque él creó el mundo",
+                    "Porque intenta robar a Dios la adoración que él merece",
+                    "Porque es igual en poder a Dios",
+                    "Porque Dios le entregó el cielo"
+                ],
+                answer: 1,
+                explanation: "Satanás busca usurpar el lugar y la adoración que solo le pertenecen a Dios."
+            },
+            {
+                id: 16,
+                topic: "Prueba 2A",
+                question: "¿Cuál fue el primer pecado del ser humano?",
+                options: ["Matar a su hermano", "Desobedecer a Dios", "Adorar a un ángel", "Construir una torre"],
+                answer: 1,
+                explanation: "El primer pecado humano consistió en desobedecer el mandato de Dios."
+            },
+            {
+                id: 17,
+                topic: "Prueba 2A",
+                question: "¿Qué consecuencias terribles resultaron del primer pecado del hombre?",
+                options: [
+                    "La pérdida de la memoria",
+                    "La muerte y el temor a la muerte",
+                    "La desaparición de la lluvia",
+                    "El silencio de los ángeles"
+                ],
+                answer: 1,
+                explanation: "La desobediencia trajo consigo la muerte espiritual/física y el temor a la muerte."
+            },
+            {
+                id: 18,
+                topic: "Prueba 2A",
+                question: "¿Qué nos enseña Santiago 4:7?",
+                options: [
+                    "Huid del mundo y no habléis con nadie",
+                    "Someteos a Dios, resistid al diablo y huirá de vosotros",
+                    "Luchad con vuestras propias fuerzas contra el mal",
+                    "Ignorad la existencia del pecado"
+                ],
+                answer: 1,
+                explanation: "Santiago 4:7: «Someteos, pues, a Dios; resistid al diablo, y huirá de vosotros»."
+            },
+
+            // --- PRUEBA 2B (6 preguntas) ---
+            {
+                id: 19,
+                topic: "Prueba 2B",
+                question: "¿Qué significa el nombre 'Jesús'?",
+                options: ["Maestro justo", "Salvador / el que salva", "Ángel fuerte", "Rey eterno"],
+                answer: 1,
+                explanation: "El nombre Jesús significa literalmente «Salvador» o «el que salva»."
+            },
+            {
+                id: 20,
+                topic: "Prueba 2B",
+                question: "Según el ángel mensajero, ¿de qué vino a salvarnos Jesús?",
+                options: ["De la pobreza material", "De nuestros pecados", "De los romanos", "De trabajar la tierra"],
+                answer: 1,
+                explanation: "El ángel anunció que Jesús salvaría a su pueblo de sus pecados (Mateo 1:21)."
+            },
+            {
+                id: 21,
+                topic: "Prueba 2B",
+                question: "¿Cómo llevó a cabo Jesús nuestra salvación?",
+                options: [
+                    "Por sus enseñanzas filosóficas",
+                    "Por su muerte y resurrección",
+                    "Por un pacto con los ángeles",
+                    "Por guardar silencio"
+                ],
+                answer: 1,
+                explanation: "La obra redentora de Cristo se consumó mediante su muerte en la cruz y su resurrección."
+            },
+            {
+                id: 22,
+                topic: "Prueba 2B",
+                question: "Según 1 Juan 3:8b, ¿para qué vino también Jesús?",
+                options: [
+                    "Para fundar un imperio terrenal",
+                    "Para deshacer las obras del diablo",
+                    "Para escribir libros",
+                    "Para juzgar inmediatamente a las naciones"
+                ],
+                answer: 1,
+                explanation: "1 Juan 3:8b declara que el Hijo de Dios apareció para deshacer las obras del diablo."
+            },
+            {
+                id: 23,
+                topic: "Prueba 2B",
+                question: "¿De quién recibimos nuestra autoridad espiritual ahora?",
+                options: ["De los ángeles", "De Jesús", "De nuestros antepasados", "De nuestra propia fuerza"],
+                answer: 1,
+                explanation: "Toda autoridad que tiene el creyente proviene directamente de Jesús."
+            },
+            {
+                id: 24,
+                topic: "Prueba 2B",
+                question: "¿Qué versículo enseña que Jesús despojó a los principados y autoridades y los exhibió públicamente en la cruz?",
+                options: ["Colosenses 2:15", "Romanos 8:1", "Juan 3:16", "Efesios 4:32"],
+                answer: 0,
+                explanation: "Colosenses 2:15 muestra la victoria pública de Cristo sobre las potestades espirituales en la cruz."
+            },
+
+            // --- PRUEBA 3A (4 preguntas) ---
+            {
+                id: 25,
+                topic: "Prueba 3A",
+                question: "¿Dónde busca ayuda equivocadamente la gente en tiempos de angustia?",
+                options: ["En la iglesia local", "En el ocultismo / espiritismo", "En la oración", "En las Escrituras"],
+                answer: 1,
+                explanation: "En momentos de crisis, muchos recurren erróneamente a prácticas ocultistas o espiritistas."
+            },
+            {
+                id: 26,
+                topic: "Prueba 3A",
+                question: "¿Qué da Dios a los creyentes que quita el miedo a la muerte?",
+                options: ["Riquezas en la tierra", "Vida eterna", "Inmunidad a los problemas", "Conocimiento del futuro"],
+                answer: 1,
+                explanation: "La promesa y seguridad de la vida eterna en Cristo vence el temor a la muerte."
+            },
+            {
+                id: 27,
+                topic: "Prueba 3A",
+                question: "Según la Biblia, ¿qué sucede con los espíritus de los que han muerto?",
+                options: [
+                    "Vuelven a la tierra a ayudar a sus familiares",
+                    "Se convierten en ángeles protectores",
+                    "No pueden volver a nosotros, consultarlos es aborrecido por Dios y no debemos orarles",
+                    "Responden a quienes los llaman con fe"
+                ],
+                answer: 2,
+                explanation: "La Escritura prohíbe estrictamente consultar a los muertos u orar a ellos."
+            },
+            {
+                id: 28,
+                topic: "Prueba 3A",
+                question: "¿Quiénes pueden siempre contar con la protección de Dios?",
+                options: [
+                    "Todo el mundo sin excepción",
+                    "Solo los que confían en él y le obedecen",
+                    "Quienes usan amuletos protectores",
+                    "Quienes conocen muchos rituales"
+                ],
+                answer: 1,
+                explanation: "La protección plena de Dios está garantizada para quienes confían en él y le obedecen."
+            },
+
+            // --- PRUEBA 3B (6 preguntas) ---
+            {
+                id: 29,
+                topic: "Prueba 3B",
+                question: "¿Con qué propósito hizo Dios las estrellas?",
+                options: [
+                    "Para que los astrólogos predigan el destino",
+                    "Para marcar las estaciones (señales), no para adivinar el futuro",
+                    "Para gobernar las decisiones humanas",
+                    "Para ser adoradas de noche"
+                ],
+                answer: 1,
+                explanation: "Dios creó los astros como señales y para marcar estaciones, días y años (Génesis 1:14)."
+            },
+            {
+                id: 30,
+                topic: "Prueba 3B",
+                question: "Cuando Pablo se encontró con una muchacha esclava que tenía espíritu de adivinación, ¿qué hizo?",
+                options: [
+                    "Le pidió que le leyera el futuro",
+                    "La ignoró y siguió caminando",
+                    "Expulsó al espíritu en el nombre de Jesús",
+                    "Le pagó para que dejara de hablar"
+                ],
+                answer: 2,
+                explanation: "Pablo ordenó al espíritu inmundo que saliera de ella en el nombre de Jesucristo (Hechos 16:18)."
+            },
+            {
+                id: 31,
+                topic: "Prueba 3B",
+                question: "¿Quién es el único que conoce nuestro futuro eterno?",
+                options: ["Los adivinos", "Dios", "Los espíritus", "Los astrólogos"],
+                answer: 1,
+                explanation: "Solo Dios es omnisciente y conoce plenamente nuestro futuro."
+            },
+            {
+                id: 32,
+                topic: "Prueba 3B",
+                question: "De los dos medios legítimos de sanidad, ¿cuál es el natural y cuál el espiritual?",
+                options: [
+                    "La brujería y la meditación",
+                    "La medicina y la oración",
+                    "Los amuletos y el ayuno",
+                    "La astrología y los cánticos"
+                ],
+                answer: 1,
+                explanation: "Dios provee la medicina como medio natural y la oración como medio espiritual legítimo."
+            },
+            {
+                id: 33,
+                topic: "Prueba 3B",
+                question: "¿Quién es la única fuente verdadera de sanidad?",
+                options: ["Los curanderos", "Los hechiceros", "Jesús", "Los espíritus guías"],
+                answer: 2,
+                explanation: "Toda sanidad verdadera y libre de ataduras proviene únicamente de Jesús."
+            },
+            {
+                id: 34,
+                topic: "Prueba 3B",
+                question: "¿En qué cita bíblica Jesús vence la tentación diciendo: 'Vete, Satanás, porque escrito está: Al Señor tu Dios adorarás'?",
+                options: ["Mateo 4:10-11", "Lucas 15:11", "Marcos 1:15", "Juan 14:6"],
+                answer: 0,
+                explanation: "Mateo 4:10-11 relata cómo Jesús rechazó la tentación con la Escritura y el diablo lo dejó."
+            },
+
+            // --- PRUEBA 4A (5 preguntas) ---
+            {
+                id: 35,
+                topic: "Prueba 4A",
+                question: "¿Quién es el tentador y quién controla el límite hasta dónde podemos ser tentados?",
+                options: [
+                    "Dios tienta y Satanás pone el límite",
+                    "Satanás tienta, pero Dios controla el límite",
+                    "Los ángeles tientan y los humanos ponen el límite",
+                    "Nadie controla el límite de la tentación"
+                ],
+                answer: 1,
+                explanation: "Satanás es quien tienta, pero Dios es soberano y fija el límite exacto."
+            },
+            {
+                id: 36,
+                topic: "Prueba 4A",
+                question: "¿Qué versículo afirma que Dios no nos dejará ser tentados más de lo que podamos resistir?",
+                options: ["1 Corintios 10:13", "Gálatas 5:22", "Romanos 12:2", "Filipenses 4:13"],
+                answer: 0,
+                explanation: "1 Corintios 10:13 garantiza la fidelidad de Dios y la salida en medio de cada tentación."
+            },
+            {
+                id: 37,
+                topic: "Prueba 4A",
+                question: "Según Santiago, ¿de dónde provienen las tentaciones?",
+                options: [
+                    "Directamente de Dios",
+                    "De los propios deseos de la persona",
+                    "De los alimentos",
+                    "Del clima"
+                ],
+                answer: 1,
+                explanation: "Santiago 1:14 explica que cada uno es tentado cuando es atraído y seducido por su propia concupiscencia/deseos."
+            },
+            {
+                id: 38,
+                topic: "Prueba 4A",
+                question: "¿Cuáles son los dos medios que usó Jesús en el desierto para vencer las tentaciones?",
+                options: [
+                    "La fuerza física y la riqueza",
+                    "La Palabra de Dios y el Espíritu Santo",
+                    "El silencio y la huida",
+                    "Un ejército de ángeles"
+                ],
+                answer: 1,
+                explanation: "Lleno del Espíritu Santo, Jesús respondió a cada tentación citando la Palabra de Dios."
+            },
+            {
+                id: 39,
+                topic: "Prueba 4A",
+                question: "¿Qué versículo nos dice que la sangre de Jesús nos limpia de todo pecado cuando Satanás nos acusa?",
+                options: ["1 Juan 1:7", "Judas 1:4", "Tito 3:5", "Hebreos 11:1"],
+                answer: 0,
+                explanation: "1 Juan 1:7: «y la sangre de Jesucristo su Hijo nos limpia de todo pecado»."
+            },
+
+            // --- PRUEBA 4B (5 preguntas) ---
+            {
+                id: 40,
+                topic: "Prueba 4B",
+                question: "De los dos métodos principales de ataque de Satanás, ¿cuál opera desde afuera y cuál desde adentro?",
+                options: [
+                    "Posesión (afuera) y tentación (adentro)",
+                    "Tentación (afuera) y posesión (adentro)",
+                    "Acusación (afuera) y duda (adentro)",
+                    "Enfermedad (afuera) y sueño (adentro)"
+                ],
+                answer: 1,
+                explanation: "La tentación ataca desde afuera de la persona, mientras que la posesión opera desde adentro."
+            },
+            {
+                id: 41,
+                topic: "Prueba 4B",
+                question: "En los Evangelios, Jesús envió a dos grupos de seguidores con autoridad sobre los demonios. ¿Cuántas personas había en cada grupo?",
+                options: ["3 y 12", "12 y 72", "7 y 40", "10 y 50"],
+                answer: 1,
+                explanation: "Primero envió a los 12 discípulos y luego a otro grupo de 72 (o 70 según la traducción)."
+            },
+            {
+                id: 42,
+                topic: "Prueba 4B",
+                question: "¿Qué tres personas aparecen en Hechos cumpliendo este ministerio de liberación?",
+                options: [
+                    "Mateo, Marcos y Lucas",
+                    "Felipe, Pedro y Pablo",
+                    "Esteban, Bernabé y Tito",
+                    "Santiago, Juan y Judas"
+                ],
+                answer: 1,
+                explanation: "El libro de los Hechos registra a Felipe, Pedro y Pablo ejerciendo autoridad sobre espíritus inmundos."
+            },
+            {
+                id: 43,
+                topic: "Prueba 4B",
+                question: "¿Cómo nos ha capacitado Dios para este ministerio?",
+                options: [
+                    "Por nuestra posición en Cristo y el poder del Espíritu Santo",
+                    "Por nuestra antigüedad en la iglesia",
+                    "Por estudios filosóficos avanzados",
+                    "Por méritos familiares"
+                ],
+                answer: 0,
+                explanation: "Tenemos autoridad por nuestra posición en Cristo y poder gracias al Espíritu Santo."
+            },
+            {
+                id: 44,
+                topic: "Prueba 4B",
+                question: "¿Qué versículo enseña que por gracia somos salvos y juntamente con él nos hizo sentar en los lugares celestiales?",
+                options: ["Efesios 2:5-6", "Colosenses 1:13", "Gálatas 2:20", "1 Pedro 5:7"],
+                answer: 0,
+                explanation: "Efesios 2:5-6 nos recuerda nuestra posición exaltada juntamente con Cristo Jesús."
+            },
+
+            // --- PRUEBA 5 (6 preguntas) ---
+            {
+                id: 45,
+                topic: "Prueba 5",
+                question: "¿Contra cuáles dos grupos de engañadores nos advierte Jesús?",
+                options: [
+                    "Reyes y soldados",
+                    "Falsos cristos y falsos profetas",
+                    "Comerciantes y escribas",
+                    "Médicos y abogados"
+                ],
+                answer: 1,
+                explanation: "Jesús advirtió que surgirían falsos cristos y falsos profetas haciendo grandes señales para engañar."
+            },
+            {
+                id: 46,
+                topic: "Prueba 5",
+                question: "¿Qué debemos buscar en la vida para distinguir a un profeta verdadero de uno falso?",
+                options: ["Su fama", "Sus frutos", "Su vestimenta", "Su riqueza"],
+                answer: 1,
+                explanation: "Jesús enseñó: «Por sus frutos los conoceréis» (Mateo 7:16)."
+            },
+            {
+                id: 47,
+                topic: "Prueba 5",
+                question: "¿Qué versículo nos muestra el ejemplo de los bereanos, quienes escudriñaban cada día las Escrituras?",
+                options: ["Hechos 17:11", "Romanos 1:16", "2 Timoteo 3:16", "Salmos 119:105"],
+                answer: 0,
+                explanation: "En Hechos 17:11 se alaba a los bereanos por verificar diariamente las enseñanzas con las Escrituras."
+            },
+            {
+                id: 48,
+                topic: "Prueba 5",
+                question: "Según Jesús, ¿qué debemos hacer para comprobar que su enseñanza es verdadera?",
+                options: [
+                    "Seguir nuestra propia voluntad",
+                    "Hacer la voluntad de Dios",
+                    "Esperar una señal en el cielo",
+                    "Seguir a la mayoría"
+                ],
+                answer: 1,
+                explanation: "En Juan 7:17 Jesús dice: «El que quiera hacer la voluntad de Dios, conocerá si la doctrina es de Dios»."
+            },
+            {
+                id: 49,
+                topic: "Prueba 5",
+                question: "¿Qué debemos hacer con cualquier objeto asociado con prácticas de ocultismo?",
+                options: [
+                    "Guardarlo como recuerdo",
+                    "Venderlo a otra persona",
+                    "Renunciar a ellos y deshacernos de ellos",
+                    "Esconderlo en un lugar oscuro"
+                ],
+                answer: 2,
+                explanation: "Siguiendo el ejemplo de Hechos 19:19, debemos renunciar y deshacernos de todo objeto ocultista."
+            },
+            {
+                id: 50,
+                topic: "Prueba 5",
+                question: "¿Qué debemos hacer si hemos estado involucrados en alguna práctica de ocultismo?",
+                options: [
+                    "Ocultarlo y no decirle nada a Dios",
+                    "Discernir y confesar el pecado a Dios",
+                    "Hacer un ritual para compensarlo",
+                    "Alejarnos de la iglesia para siempre"
+                ],
+                answer: 1,
+                explanation: "El paso correcto es discernir el error, arrepentirse y confesar el pecado directamente a Dios."
+            }
+        ];
+
+        // --- Estado de la aplicación ---
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let wrongQuestions = [];
+        let isReviewMode = false;
+        let answered = false;
+
+        // --- Referencias al DOM ---
+        const topicSelect = document.getElementById('topic-select');
+        const shuffleBtn = document.getElementById('shuffle-btn');
+        const quizView = document.getElementById('quiz-view');
+        const resultsView = document.getElementById('results-view');
+        const questionCounter = document.getElementById('question-counter');
+        const reviewBadge = document.getElementById('review-badge');
+        const scoreCounter = document.getElementById('score-counter');
+        const progressBar = document.getElementById('progress-bar');
+        const topicBadge = document.getElementById('topic-badge');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackText = document.getElementById('feedback-text');
+        const nextBtn = document.getElementById('next-btn');
+        const resultEmoji = document.getElementById('result-emoji');
+        const resultMessage = document.getElementById('result-message');
+        const resScore = document.getElementById('res-score');
+        const resPercent = document.getElementById('res-percent');
+        const resWrong = document.getElementById('res-wrong');
+        const restartBtn = document.getElementById('restart-btn');
+        const reviewErrorsBtn = document.getElementById('review-errors-btn');
+
+        /**
+         * Algoritmo Fisher-Yates para mezclar un arreglo sin mutar el original.
+         */
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        /**
+         * Inicia o reinicia una sesión de quiz.
+         */
+        function startQuiz(questionsList, reviewMode = false) {
+            activeQuestions = [...questionsList];
+            currentIndex = 0;
+            score = 0;
+            wrongQuestions = [];
+            isReviewMode = reviewMode;
+            answered = false;
+
+            reviewBadge.classList.toggle('hidden', !isReviewMode);
+            resultsView.classList.add('hidden');
+            quizView.classList.remove('hidden');
+
+            renderQuestion();
+        }
+
+        /**
+         * Filtra el banco según el tema seleccionado en el desplegable.
+         */
+        function getFilteredQuestions() {
+            const selected = topicSelect.value;
+            if (selected === 'Todas') return [...QUESTION_BANK];
+            return QUESTION_BANK.filter(q => q.topic === selected);
+        }
+
+        /**
+         * Renderiza la pregunta actual y sus opciones.
+         */
+        function renderQuestion() {
+            const q = activeQuestions[currentIndex];
+            const total = activeQuestions.length;
+
+            answered = false;
+            feedbackBox.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+
+            // Actualizar contadores y barra de progreso
+            questionCounter.textContent = `Pregunta ${currentIndex + 1} de ${total}`;
+            scoreCounter.textContent = `Aciertos: ${score}`;
+            const progressPct = ((currentIndex) / total) * 100;
+            progressBar.style.width = `${Math.max(progressPct, 2)}%`;
+
+            topicBadge.textContent = q.topic;
+            questionText.textContent = q.question;
+
+            // Limpiar e insertar opciones
+            optionsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-btn w-full text-left flex items-start gap-3 p-4 rounded-xl border border-slate-200 bg-white hover:bg-indigo-50 hover:border-indigo-300 transition font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400';
+
+                btn.innerHTML = `
+                    <span class="shrink-0 w-7 h-7 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center border border-slate-200 mt-0.5">
+                        ${letters[idx]}
+                    </span>
+                    <span class="leading-snug">${optText}</span>
+                `;
+
+                btn.addEventListener('click', () => handleAnswer(idx, btn));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        /**
+         * Maneja la selección de una respuesta y muestra retroalimentación inmediata.
+         */
+        function handleAnswer(selectedIndex, selectedBtn) {
+            if (answered) return;
+            answered = true;
+
+            const q = activeQuestions[currentIndex];
+            const isCorrect = selectedIndex === q.answer;
+            const allButtons = optionsContainer.querySelectorAll('.option-btn');
+
+            // Deshabilitar todos los botones
+            allButtons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-indigo-50', 'hover:border-indigo-300');
+                btn.classList.add('cursor-default');
+
+                if (idx === q.answer) {
+                    // Resaltar siempre la respuesta correcta en verde
+                    btn.classList.remove('border-slate-200', 'bg-white', 'text-slate-800');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                    const badge = btn.querySelector('span');
+                    badge.classList.remove('bg-slate-100', 'text-slate-600', 'border-slate-200');
+                    badge.classList.add('bg-emerald-500', 'text-white', 'border-emerald-500');
+                }
+            });
+
+            if (isCorrect) {
+                score++;
+                scoreCounter.textContent = `Aciertos: ${score}`;
+                feedbackBox.className = 'mt-6 p-4 rounded-xl border text-sm sm:text-base fade-in bg-emerald-50 border-emerald-200 text-emerald-900';
+                feedbackTitle.textContent = '¡Correcto!';
+            } else {
+                wrongQuestions.push(q);
+                selectedBtn.classList.remove('border-slate-200', 'bg-white', 'text-slate-800');
+                selectedBtn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                const badge = selectedBtn.querySelector('span');
+                badge.classList.remove('bg-slate-100', 'text-slate-600', 'border-slate-200');
+                badge.classList.add('bg-rose-500', 'text-white', 'border-rose-500');
+
+                feedbackBox.className = 'mt-6 p-4 rounded-xl border text-sm sm:text-base fade-in bg-rose-50 border-rose-200 text-rose-900';
+                feedbackTitle.textContent = 'Respuesta incorrecta';
+            }
+
+            feedbackText.textContent = q.explanation;
+            feedbackBox.classList.remove('hidden');
+
+            // Ajustar texto del botón Siguiente en la última pregunta
+            const isLast = currentIndex === activeQuestions.length - 1;
+            nextBtn.querySelector('span').textContent = isLast ? 'Ver resultados' : 'Siguiente pregunta';
+            nextBtn.classList.remove('hidden');
+
+            // Avanzar la barra de progreso al contestar
+            const progressPct = ((currentIndex + 1) / activeQuestions.length) * 100;
+            progressBar.style.width = `${progressPct}%`;
+        }
+
+        /**
+         * Muestra la pantalla final con estadísticas y opción de repasar errores.
+         */
+        function showResults() {
+            quizView.classList.add('hidden');
+            resultsView.classList.remove('hidden');
+
+            const total = activeQuestions.length;
+            const percent = total > 0 ? Math.round((score / total) * 100) : 0;
+
+            resScore.textContent = `${score}/${total}`;
+            resPercent.textContent = `${percent}%`;
+            resWrong.textContent = wrongQuestions.length;
+
+            if (percent === 100) {
+                resultEmoji.textContent = '🏆';
+                resultMessage.textContent = '¡Excelente dominio! Respondiste correctamente todas las preguntas.';
+            } else if (percent >= 80) {
+                resultEmoji.textContent = '🎉';
+                resultMessage.textContent = '¡Muy buen trabajo! Estás muy bien preparado para tus pruebas del SEAN.';
+            } else if (percent >= 60) {
+                resultEmoji.textContent = '📖';
+                resultMessage.textContent = '¡Buen avance! Repasa las preguntas falladas para afianzar los versículos.';
+            } else {
+                resultEmoji.textContent = '💪';
+                resultMessage.textContent = 'Sigue practicando. Usa el botón de repasar errores para reforzar los conceptos clave.';
+            }
+
+            reviewErrorsBtn.classList.toggle('hidden', wrongQuestions.length === 0);
+        }
+
+        // --- Eventos de interacción ---
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < activeQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        topicSelect.addEventListener('change', () => {
+            startQuiz(getFilteredQuestions(), false);
+        });
+
+        shuffleBtn.addEventListener('click', () => {
+            const shuffled = shuffleArray(getFilteredQuestions());
+            startQuiz(shuffled, false);
+        });
+
+        restartBtn.addEventListener('click', () => {
+            startQuiz(getFilteredQuestions(), false);
+        });
+
+        reviewErrorsBtn.addEventListener('click', () => {
+            if (wrongQuestions.length > 0) {
+                startQuiz(wrongQuestions, true);
+            }
+        });
+
+        // Iniciar con todas las pruebas al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            startQuiz(getFilteredQuestions(), false);
+        });
+    </script>
+</body>
+</html>
