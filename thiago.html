@@ -108,6 +108,16 @@
     <p>&copy; 2026 El Profe Herlan | Matemáticas y Física-Mate • Cartago, Costa Rica</p>
   </footer>
   <script>
+    function verificar() {
+      if (document.getElementById('pass').value === 'Thiago123') {
+        document.getElementById('login').style.display = 'none';
+        document.getElementById('contenido').style.display = 'block';
+      } else {
+        document.getElementById('error').style.display = 'block';
+      }
+    }
+    document.getElementById('pass').addEventListener('keypress', e => { if (e.key === 'Enter') verificar(); });
+
     const hamburger = document.getElementById('hamburger');
     const nav = document.getElementById('main-nav');
     if (hamburger && nav) {
