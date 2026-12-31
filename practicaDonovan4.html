@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Práctica 4 de Física — Donovan (25 ítems) | El Profe Herlan</title>
+  <link rel="icon" href="imagine_images/302dea85-9346-4791-b65f-08988d4ec5e6.jpg" type="image/jpeg" />
+  <style>
+    :root { --primary:#0d6efd; --primary-dark:#0a58ca; --secondary:#20c997; --dark:#1a1a2e; --bg:#f1f5f9; --card:#ffffff; --text:#0f172a; --muted:#475569; --success:#15803d; --success-bg:#dcfce7; --danger:#b91c1c; --danger-bg:#fee2e2; --border:#cbd5e1; }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',system-ui,-apple-system,sans-serif; }
+    body { background:var(--bg); color:var(--text); line-height:1.6; }
+    a { text-decoration:none; color:inherit; }
+    img { max-width:100%; height:auto; display:block; }
+    .site-header { background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.1); position:sticky; top:0; z-index:200; }
+    .nav { max-width:1200px; margin:0 auto; padding:.85rem 1.5rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+    .logo { display:flex; align-items:center; gap:.75rem; font-weight:700; font-size:1.35rem; color:var(--primary); }
+    .logo img { width:48px; height:48px; border-radius:50%; object-fit:cover; }
+    .hamburger { display:none; background:none; border:none; font-size:1.8rem; cursor:pointer; color:var(--primary); }
+    #main-nav ul { display:flex; gap:1.5rem; list-style:none; align-items:center; }
+    #main-nav a { font-weight:500; color:#333; }
+    .btn-wa { background:var(--primary); color:#fff; padding:.65rem 1.35rem; border-radius:50px; font-weight:600; white-space:nowrap; }
+    .practice-bar { background:linear-gradient(135deg,#1e3a8a,#1d4ed8); color:#fff; padding:14px 20px; }
+    .practice-bar-inner { max-width:960px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+    .header-controls { display:flex; gap:10px; flex-wrap:wrap; }
+    .counter-pill, .timer-box { background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35); border-radius:10px; padding:6px 14px; text-align:center; min-width:118px; }
+    .counter-pill span, .timer-box span { display:block; font-size:.68rem; text-transform:uppercase; }
+    .timer-warning { background:#dc2626 !important; border-color:#fecaca !important; animation:pulse 1s infinite; }
+    @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.03);} }
+    main { max-width:960px; margin:24px auto 48px; padding:0 16px; }
+    #start-screen, #results-panel, .question-card, .info-bar { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; margin-bottom:18px; }
+    #start-screen { text-align:center; padding:36px 24px; }
+    #start-screen h2 { color:#1e3a8a; font-size:1.65rem; margin-bottom:10px; }
+    .student-input-wrap { max-width:380px; margin:16px auto; }
+    .student-input-wrap input { width:100%; padding:12px; border:1px solid var(--border); border-radius:10px; text-align:center; }
+    .plays-banner { display:inline-block; background:#eff6ff; color:#1e3a8a; border:1px solid #bfdbfe; border-radius:999px; padding:8px 18px; font-weight:700; margin-bottom:18px; }
+    .btn-play { background:linear-gradient(135deg,#16a34a,#15803d); color:#fff; font-size:1.15rem; padding:14px 36px; border:none; border-radius:12px; font-weight:600; cursor:pointer; }
+    #quiz-container, #results-panel { display:none; }
+    .info-bar { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:14px 18px; color:var(--muted); }
+    .badges { display:flex; gap:8px; }
+    .badge { padding:4px 10px; border-radius:999px; font-size:.78rem; font-weight:600; }
+    .badge-prac { background:#dbeafe; color:#1e40af; }
+    .badge-teo { background:#fef3c7; color:#92400e; }
+    .question-header { display:flex; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+    .q-number { font-weight:700; color:#1e3a8a; }
+    .topic-tag { font-size:.75rem; color:var(--muted); background:#f1f5f9; padding:3px 8px; border-radius:6px; }
+    .q-text { font-weight:500; margin-bottom:12px; }
+    .diagram-box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:14px; display:flex; justify-content:center; overflow-x:auto; }
+    .options { display:grid; gap:8px; }
+    .option-label { display:flex; gap:10px; padding:10px 12px; border:1px solid var(--border); border-radius:8px; cursor:pointer; }
+    .option-label:hover { background:#eff6ff; border-color:#3b82f6; }
+    .option-label.correct { background:var(--success-bg); border-color:var(--success); color:var(--success); font-weight:600; }
+    .option-label.incorrect { background:var(--danger-bg); border-color:var(--danger); color:var(--danger); }
+    .feedback { margin-top:10px; padding:10px 12px; border-radius:8px; display:none; font-size:.9rem; }
+    .feedback.show { display:block; }
+    .feedback.ok { background:var(--success-bg); border-left:4px solid var(--success); }
+    .feedback.err { background:var(--danger-bg); border-left:4px solid var(--danger); }
+    .actions { display:flex; gap:12px; justify-content:center; margin:24px 0; flex-wrap:wrap; }
+    .actions button { padding:12px 24px; border:none; border-radius:10px; font-weight:600; cursor:pointer; }
+    .btn-primary { background:#1e3a8a; color:#fff; }
+    .btn-secondary { background:#e2e8f0; color:var(--text); }
+    #results-panel { text-align:center; border:2px solid #1e3a8a; }
+    .score-big { font-size:2.4rem; font-weight:800; color:#1e3a8a; margin:8px 0; }
+    .stats-grid { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:12px; }
+    .stat-box { background:var(--bg); padding:10px 16px; border-radius:10px; }
+    .sync-status { margin-top:12px; font-size:.88rem; color:var(--muted); }
+    .contact { text-align:center; background:linear-gradient(135deg,var(--primary),var(--secondary)); color:#fff; padding:4rem 1.5rem; }
+    .contact h2 { font-size:2.2rem; margin-bottom:.6rem; }
+    .btn-contact { display:inline-block; background:#fff; color:var(--primary); padding:.8rem 1.8rem; border-radius:50px; font-weight:700; margin-top:1.2rem; }
+    footer { background:var(--dark); color:#aaa; text-align:center; padding:1.75rem 1rem; }
+    @media (max-width:900px) { .hamburger{display:block;} #main-nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;padding:1rem 1.5rem;box-shadow:0 8px 15px rgba(0,0,0,.12);} #main-nav.open{display:block;} #main-nav ul{flex-direction:column;gap:.9rem;} }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav">
+      <a href="index.html" class="logo"><img src="imagine_images/302dea85-9346-4791-b65f-08988d4ec5e6.jpg" alt="Logo El Profe Herlan" />El Profe Herlan</a>
+      <button type="button" class="hamburger" id="hamburger" aria-label="Menú">☰</button>
+      <nav id="main-nav"><ul><li><a href="index.html">Inicio</a></li><li><a href="index.html#servicios">Servicios</a></li><li><a href="estudiantes.html">Estudiantes</a></li><li><a href="pizarra.html">Pizarra</a></li><li><a href="#contacto">Contacto</a></li></ul></nav>
+      <a href="https://wa.me/50672237728" class="btn-wa" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </header>
+  <div class="practice-bar">
+    <div class="practice-bar-inner">
+      <div><h1>Práctica 4 de Física — Donovan (25 ítems)</h1><p>15 Prácticos · 10 Teóricos · Newton, Gravitación y Gráficas V–t / d–t</p></div>
+      <div class="header-controls">
+        <div class="counter-pill"><span>Ingresos (Play)</span><strong id="header-play-count">0</strong></div>
+        <div class="timer-box" id="timer-box"><span>Tiempo restante</span><strong id="timer">60:00</strong></div>
+      </div>
+    </div>
+  </div>
+  <main>
+    <section id="start-screen">
+      <h2>Listo para iniciar — Donovan</h2>
+      <p>Al presionar <strong>Play</strong> se mezclarán las 25 preguntas y comenzará el temporizador de 60 minutos.</p>
+      <div class="student-input-wrap"><input type="text" id="student-name" value="Donovan" /></div>
+      <div class="plays-banner">Veces que has presionado Play: <span id="start-play-count">0</span></div>
+      <div><button type="button" class="btn-play" id="play-btn">▶ Play</button></div>
+    </section>
+    <section id="quiz-container">
+      <div class="info-bar">
+        <div><strong>Intento #<span id="current-attempt">0</span></strong> · Estudiante: <span id="active-student">Donovan</span></div>
+        <div class="badges"><span class="badge badge-prac">15 Prácticos</span><span class="badge badge-teo">10 Teóricos</span></div>
+      </div>
+      <div id="results-panel">
+        <h2>Resultados de la Práctica 4</h2>
+        <div class="score-big" id="score-text">0 / 25</div>
+        <p id="grade-msg"></p>
+        <div class="stats-grid">
+          <div class="stat-box"><strong>Prácticos:</strong> <span id="stat-prac">0/15</span></div>
+          <div class="stat-box"><strong>Teóricos:</strong> <span id="stat-teo">0/10</span></div>
+          <div class="stat-box"><strong>Porcentaje:</strong> <span id="stat-pct">0%</span></div>
+        </div>
+        <p class="sync-status" id="sync-status"></p>
+      </div>
+      <form id="quiz-form"></form>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="submit-btn">Calificar práctica</button>
+        <button type="button" class="btn-secondary" id="replay-btn">▶ Play de nuevo (nuevo orden)</button>
+      </div>
+    </section>
+  </main>
+  <section id="contacto" class="contact">
+    <h2>¿Listo para empezar?</h2>
+    <p>Escríbeme por WhatsApp y cuéntame qué necesitas. ¡Te ayudo a lograr tus metas!</p>
+    <a href="https://wa.me/50672237728" class="btn-contact" target="_blank" rel="noopener">Contactar por WhatsApp</a>
+    <p style="margin-top:1rem;opacity:.92;">WhatsApp: 7223-7728 | Presencial Cartago Centro • Tutorías Virtuales</p>
+  </section>
+  <footer><p>&copy; 2026 El Profe Herlan | Matemáticas y Física-Mate • Cartago, Costa Rica</p></footer>
+  <script>
+    const hamburger=document.getElementById('hamburger'),navMenu=document.getElementById('main-nav');
+    hamburger.addEventListener('click',()=>navMenu.classList.toggle('open'));
+    document.querySelectorAll('#main-nav a').forEach(a=>a.addEventListener('click',()=>navMenu.classList.remove('open')));
+    const PRACTICA_NAME = 'Practica 3';
+    const STORAGE_KEY = 'herla_fisica_practica_3_play_count';
+    const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbw8eGreUuc0mFVhz50tDwbVy7G-Ia6Uqd7DUm5b9A_h4Qn21bV4TotZr6-VKNvEdRiP/exec';
+    const PRAC_TOTAL=15,TEO_TOTAL=10;
+    const SVG_DIAGRAMS={
+      vtImg:`<svg width="420" height="175" viewBox="0 0 420 175"><line x1="55" y1="142" x2="400" y2="142" stroke="#334155" stroke-width="2"/><line x1="55" y1="142" x2="55" y2="20" stroke="#334155" stroke-width="2"/><polyline points="55,118 135,74 175,52 215,96 275,96 325,52 355,52 395,118" fill="none" stroke="#1d4ed8" stroke-width="3"/><text x="200" y="16" fill="#0f172a" font-size="12" font-weight="bold">V–t (m/s vs s)</text><text x="92" y="106" fill="#1e3a8a" font-size="11" font-weight="bold">I</text><text x="153" y="72" fill="#1e3a8a" font-size="11" font-weight="bold">II</text><text x="193" y="84" fill="#dc2626" font-size="11" font-weight="bold">III</text><text x="242" y="114" fill="#1e3a8a" font-size="11" font-weight="bold">IV</text><text x="300" y="84" fill="#1e3a8a" font-size="11" font-weight="bold">V</text><text x="336" y="72" fill="#1e3a8a" font-size="11" font-weight="bold">VI</text><text x="16" y="56" fill="#334155" font-size="10">40</text><text x="16" y="78" fill="#334155" font-size="10">30</text><text x="16" y="100" fill="#334155" font-size="10">20</text><text x="16" y="122" fill="#334155" font-size="10">10</text><text x="130" y="156" fill="#334155" font-size="10">5</text><text x="170" y="156" fill="#334155" font-size="10">7</text><text x="210" y="156" fill="#334155" font-size="10">9</text><text x="270" y="156" fill="#334155" font-size="10">15</text><text x="320" y="156" fill="#334155" font-size="10">20</text><text x="350" y="156" fill="#334155" font-size="10">24</text><text x="390" y="156" fill="#334155" font-size="10">28</text></svg>`,
+      dtImg:`<svg width="360" height="160" viewBox="0 0 360 160"><line x1="55" y1="130" x2="335" y2="130" stroke="#334155" stroke-width="2"/><line x1="55" y1="130" x2="55" y2="20" stroke="#334155" stroke-width="2"/><polyline points="55,36 115,78 215,78 315,130" fill="none" stroke="#0f766e" stroke-width="3"/><text x="180" y="16" fill="#0f172a" font-size="12" font-weight="bold">d–t (parte al oeste)</text><text x="80" y="64" fill="#dc2626" font-size="11" font-weight="bold">I</text><text x="160" y="70" fill="#1e3a8a" font-size="11" font-weight="bold">II</text><text x="262" y="114" fill="#0f766e" font-size="11" font-weight="bold">III</text><text x="24" y="40" fill="#334155" font-size="10">5 m</text><text x="24" y="82" fill="#334155" font-size="10">3 m</text><text x="110" y="145" fill="#334155" font-size="10">1 s</text><text x="210" y="145" fill="#334155" font-size="10">3 s</text><text x="310" y="145" fill="#334155" font-size="10">5 s</text></svg>`,
+      dclBlock:`<svg width="320" height="120" viewBox="0 0 320 120"><defs><marker id="a4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#1d4ed8"/></marker></defs><line x1="20" y1="88" x2="300" y2="88" stroke="#334155" stroke-width="3"/><rect x="120" y="46" width="76" height="40" rx="5" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/><text x="133" y="71" fill="#0f172a" font-size="12" font-weight="bold">m = 12 kg</text><line x1="196" y1="66" x2="278" y2="66" stroke="#1d4ed8" stroke-width="3" marker-end="url(#a4)"/><text x="208" y="54" fill="#1d4ed8" font-size="11" font-weight="bold">F = 60 N</text></svg>`,
+      inclined:`<svg width="300" height="140" viewBox="0 0 300 140"><polygon points="35,120 265,120 265,30" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><rect x="135" y="56" width="42" height="28" transform="rotate(-22 156 70)" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/><text x="72" y="112" fill="#dc2626" font-size="12" font-weight="bold">θ = 30°</text></svg>`
+    };
+    const BANK=[
+      {tipo:"Teórico",tema:"Inercia",pregunta:"¿Por qué los pasajeros se van hacia adelante al frenar un bus?",opciones:["Por inercia (1.ª ley de Newton).","Por una fuerza hacia adelante.","Porque pierde masa.","Por la normal."],correcta:0,explicacion:"Resistencia al cambio de movimiento."},
+      {tipo:"Teórico",tema:"Masa vs. peso",pregunta:"Al viajar de la Tierra a Marte:",opciones:["Cambia el peso; la masa es constante.","Cambia la masa; el peso es constante.","Ambas cambian.","Nada cambia."],correcta:0,explicacion:"P = m·g."},
+      {tipo:"Teórico",tema:"Normal",pregunta:"En piso horizontal sin fuerzas verticales extra:",opciones:["N = P en magnitud.","N = 0.","N = 2P.","No se relacionan."],correcta:0,explicacion:"ΣFy = 0."},
+      {tipo:"Teórico",tema:"Rozamiento",pregunta:"Diferencia entre fricción estática y cinética:",opciones:["Estática inicia el freno al arrancar; cinética al deslizar.","No hay diferencia.","Cinética es 0.","Solo en el vacío."],correcta:0,explicacion:"fs ≤ μsN y fk = μkN."},
+      {tipo:"Teórico",tema:"Acción y reacción",pregunta:"Fuerza de la Luna sobre la Tierra respecto a F Tierra-Luna:",opciones:["Igual magnitud, sentido opuesto.","Menor.","Cero.","Misma dirección."],correcta:0,explicacion:"3.ª ley de Newton."},
+      {tipo:"Teórico",tema:"Gravitación",pregunta:"Si se duplica r entre dos masas, F:",opciones:["Se reduce a 1/4.","Se duplica.","Se cuadruplica.","No cambia."],correcta:0,explicacion:"F ∝ 1/r²."},
+      {tipo:"Teórico",tema:"Campo",pregunta:"Al aumentar h sobre un planeta, g:",opciones:["Disminuye.","Aumenta.","No cambia.","Se invierte."],correcta:0,explicacion:"g = GM/(R+h)²."},
+      {tipo:"Teórico",tema:"Órbita",pregunta:"La rapidez orbital circular depende de:",opciones:["M del planeta y r.","Masa del satélite.","Temperatura.","Color."],correcta:0,explicacion:"v = √(GM/r)."},
+      {tipo:"Teórico",tema:"Masa satélite",pregunta:"Si se duplica la masa del satélite en igual órbita, v:",opciones:["No cambia.","Se duplica.","Baja a la mitad.","Se cuadruplica."],correcta:0,explicacion:"La masa del satélite se cancela."},
+      {tipo:"Teórico",tema:"DCL",pregunta:"¿Por qué hacer DCL antes de ΣF = m·a?",opciones:["Para ubicar fuerzas y signos sin error.","Para omitir fricción.","Para cambiar unidades.","Solo en caída libre."],correcta:0,explicacion:"Ordena cada eje."},
+      {tipo:"Práctico",tema:"Gráfica V–t",svg:SVG_DIAGRAMS.vtImg,pregunta:"Distancia recorrida en los primeros 5 s (intervalo I, trapecio 10 a 30 m/s):",opciones:["100 m","75 m","50 m","150 m"],correcta:0,explicacion:"((10+30)/2)·5 = 100 m."},
+      {tipo:"Práctico",tema:"Gráfica V–t",svg:SVG_DIAGRAMS.vtImg,pregunta:"Velocidad a los 12 s (intervalo IV):",opciones:["20 m/s","30 m/s","40 m/s","10 m/s"],correcta:0,explicacion:"Tramo horizontal en 20 m/s."},
+      {tipo:"Práctico",tema:"Gráfica V–t",svg:SVG_DIAGRAMS.vtImg,pregunta:"Aceleración en el intervalo III (de 40 a 20 m/s en 7–9 s):",opciones:["-10 m/s²","-20 m/s²","10 m/s²","20 m/s²"],correcta:0,explicacion:"(20-40)/(9-7) = -10 m/s²."},
+      {tipo:"Práctico",tema:"Gráfica d–t",svg:SVG_DIAGRAMS.dtImg,pregunta:"Velocidad en el primer segundo (intervalo I, 5 m a 3 m al oeste):",opciones:["-2 m/s (2 m/s O)","-3 m/s","2 m/s","0 m/s"],correcta:0,explicacion:"(3-5)/1 = -2 m/s."},
+      {tipo:"Práctico",tema:"Gráfica d–t",svg:SVG_DIAGRAMS.dtImg,pregunta:"Velocidad en el intervalo II (1 a 3 s):",opciones:["0 m/s","-2 m/s","3 m/s","1,5 m/s"],correcta:0,explicacion:"Pendiente cero."},
+      {tipo:"Práctico",tema:"Gráfica d–t",svg:SVG_DIAGRAMS.dtImg,pregunta:"Distancia recorrida en el último segundo (4 a 5 s, tramo de 3 m en 2 s):",opciones:["1,5 m","3 m","2 m","0 m"],correcta:0,explicacion:"Pendiente 1,5 m/s por 1 s = 1,5 m."},
+      {tipo:"Práctico",tema:"Peso",pregunta:"Peso en Tierra de 60 kg (g = 9,8 m/s²):",opciones:["588 N","60 N","6,1 N","58,8 N"],correcta:0,explicacion:"60·9,8 = 588 N."},
+      {tipo:"Práctico",tema:"Fricción",pregunta:"N = 200 N, μk = 0,30. fk:",opciones:["60 N","666 N","30 N","140 N"],correcta:0,explicacion:"0,30·200 = 60 N."},
+      {tipo:"Práctico",tema:"2.ª Ley",pregunta:"F = 45 N, m = 15 kg. Aceleración:",opciones:["3,0 m/s²","675 m/s²","0,33 m/s²","30 m/s²"],correcta:0,explicacion:"45/15 = 3,0 m/s²."},
+      {tipo:"Práctico",tema:"DCL",svg:SVG_DIAGRAMS.dclBlock,pregunta:"m = 12 kg, F = 60 N, fk = 29,4 N. Aceleración:",opciones:["2,55 m/s²","5,00 m/s²","2,45 m/s²","7,45 m/s²"],correcta:0,explicacion:"(60-29,4)/12 = 2,55 m/s²."},
+      {tipo:"Práctico",tema:"Peso lunar",pregunta:"80 kg en la Luna (g = 1,62 m/s²):",opciones:["129,6 N","784 N","49,4 N","80 N"],correcta:0,explicacion:"80·1,62 = 129,6 N."},
+      {tipo:"Práctico",tema:"Plano inclinado",svg:SVG_DIAGRAMS.inclined,pregunta:"m = 10 kg, θ = 30°, g = 9,8. P∥:",opciones:["49,0 N","84,9 N","98,0 N","30,0 N"],correcta:0,explicacion:"10·9,8·0,5 = 49,0 N."},
+      {tipo:"Práctico",tema:"Normal inclinado",svg:SVG_DIAGRAMS.inclined,pregunta:"m = 10 kg, θ = 30°, g = 9,8. N:",opciones:["84,9 N","49,0 N","98,0 N","50,0 N"],correcta:0,explicacion:"10·9,8·cos30° ≈ 84,9 N."},
+      {tipo:"Práctico",tema:"Gravitación",pregunta:"m1=1e6, m2=2e6, r=100 m (G=6,67e-11). F:",opciones:["≈ 0,0133 N","≈ 1,33 N","≈ 6,67 N","≈ 0,0013 N"],correcta:0,explicacion:"G·m1·m2/r² ≈ 0,0133 N."},
+      {tipo:"Práctico",tema:"Órbita",pregunta:"M = 5,97e24 kg, r = 6,77e6 m. Velocidad orbital:",opciones:["≈ 7,67 km/s","≈ 9,80 km/s","≈ 11,2 km/s","≈ 3,00 km/s"],correcta:0,explicacion:"√(GM/r) ≈ 7,67 km/s."}
+    ];
+    const getCount=()=>parseInt(localStorage.getItem(STORAGE_KEY)||'0',10)||0;
+    const setUI=(c,s)=>{['header-play-count','start-play-count','current-attempt'].forEach(id=>document.getElementById(id).textContent=c);if(s)document.getElementById('active-student').textContent=s;};
+    const shuffle=a=>{const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;};
+    let cur=[],timer=null,left=3600,done=false,sent=false,student='Donovan',attempt=0;
+    const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+    function startTimer(){clearInterval(timer);left=3600;const el=document.getElementById('timer'),box=document.getElementById('timer-box');box.classList.remove('timer-warning');el.textContent=fmt(left);timer=setInterval(()=>{if(done)return clearInterval(timer);left--;el.textContent=fmt(left);if(left<=300)box.classList.add('timer-warning');if(left<=0){clearInterval(timer);grade();}},1000);}
+    function startPlay(){
+      student=document.getElementById('student-name').value.trim()||'Donovan';attempt=getCount()+1;localStorage.setItem(STORAGE_KEY,String(attempt));setUI(attempt,student);
+      done=false;sent=false;document.getElementById('start-screen').style.display='none';document.getElementById('quiz-container').style.display='block';
+      document.getElementById('results-panel').style.display='none';document.getElementById('submit-btn').disabled=false;
+      cur=shuffle(BANK).map(q=>({...q,opts:shuffle(q.opciones.map((t,i)=>({t,ok:i===q.correcta})))}));
+      const f=document.getElementById('quiz-form');f.innerHTML='';
+      cur.forEach((q,qi)=>{const d=document.createElement('div');d.className='question-card';const dh=q.svg?`<div class="diagram-box">${q.svg}</div>`:'';d.innerHTML=`<div class="question-header"><span class="q-number">Pregunta ${qi+1} de ${cur.length}</span><div><span class="topic-tag">${q.tema}</span> <span class="badge ${q.tipo==='Práctico'?'badge-prac':'badge-teo'}">${q.tipo}</span></div></div><div class="q-text">${q.pregunta}</div>${dh}<div class="options">${q.opts.map((o,oi)=>`<label class="option-label" id="o-${qi}-${oi}"><input type="radio" name="q${qi}" value="${oi}"/><span>${o.t}</span></label>`).join('')}</div><div class="feedback" id="fb-${qi}"></div>`;f.appendChild(d);});
+      startTimer();window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function grade(){
+      if(done)return;done=true;clearInterval(timer);document.getElementById('submit-btn').disabled=true;
+      let tot=0,p=0,t=0;
+      cur.forEach((q,qi)=>{const sel=document.querySelector(`input[name="q${qi}"]:checked`),idx=sel?+sel.value:-1,fb=document.getElementById(`fb-${qi}`);q.opts.forEach((o,oi)=>{const l=document.getElementById(`o-${qi}-${oi}`);l.querySelector('input').disabled=true;if(o.ok)l.classList.add('correct');else if(oi===idx)l.classList.add('incorrect');});const ok=idx!==-1&&q.opts[idx].ok;if(ok){tot++;if(q.tipo==='Práctico')p++;else t++;fb.className='feedback show ok';fb.innerHTML=`<strong>¡Correcto!</strong> ${q.explicacion}`;}else{fb.className='feedback show err';fb.innerHTML=`<strong>${idx===-1?'Sin responder.':'Incorrecto.'}</strong> ${q.explicacion}`;}});
+      const pct=Math.round(tot/cur.length*100);
+      document.getElementById('score-text').textContent=`${tot} / ${cur.length}`;document.getElementById('stat-prac').textContent=`${p}/${PRAC_TOTAL}`;document.getElementById('stat-teo').textContent=`${t}/${TEO_TOTAL}`;document.getElementById('stat-pct').textContent=`${pct}%`;
+      document.getElementById('grade-msg').textContent=pct>=85?'¡Excelente!':pct>=70?'Buen avance.':'Repasa las explicaciones.';
+      document.getElementById('results-panel').style.display='block';
+      if(!sent){sent=true;fetch(WEBHOOK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({practica:PRACTICA_NAME,fecha:new Date().toISOString(),estudiante:student,intento:attempt,evento:'CALIFICAR_PRACTICA',nota:`${tot}/${cur.length} (${pct}%)`})}).then(()=>document.getElementById('sync-status').textContent='Registro enviado a Google Sheets.');}
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    document.getElementById('play-btn').addEventListener('click',startPlay);document.getElementById('replay-btn').addEventListener('click',startPlay);document.getElementById('submit-btn').addEventListener('click',grade);
+    attempt=getCount();setUI(attempt,student);
+  </script>
+</body>
+</html>

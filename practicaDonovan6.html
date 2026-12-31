@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Práctica 6 de Física — Donovan (20 ítems) | El Profe Herlan</title>
+    <link rel="icon" href="imagine_images/302dea85-9346-4791-b65f-08988d4ec5e6.jpg" type="image/jpeg" />
+    <style>
+        :root {
+            --primary: #0d6efd;
+            --primary-dark: #0a58ca;
+            --secondary: #20c997;
+            --dark: #1a1a2e;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --success: #15803d;
+            --success-bg: #dcfce7;
+            --danger: #b91c1c;
+            --danger-bg: #fee2e2;
+            --border: #cbd5e1;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .site-header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
+            position: sticky;
+            top: 0;
+            z-index: 200;
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: .85rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            font-weight: 700;
+            font-size: 1.35rem;
+            color: var(--primary);
+        }
+
+        .logo img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        #main-nav ul {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        #main-nav a {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .btn-wa {
+            background: var(--primary);
+            color: #fff;
+            padding: .65rem 1.35rem;
+            border-radius: 50px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .practice-bar {
+            background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+            color: #fff;
+            padding: 14px 20px;
+        }
+
+        .practice-bar-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .practice-bar h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .practice-bar p {
+            font-size: .86rem;
+            opacity: .92;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .counter-pill,
+        .timer-box {
+            background: rgba(255, 255, 255, .16);
+            border: 1px solid rgba(255, 255, 255, .35);
+            border-radius: 10px;
+            padding: 6px 14px;
+            text-align: center;
+            min-width: 118px;
+        }
+
+        .counter-pill span,
+        .timer-box span {
+            display: block;
+            font-size: .68rem;
+            text-transform: uppercase;
+        }
+
+        .timer-warning {
+            background: #dc2626 !important;
+            border-color: #fecaca !important;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.03);
+            }
+        }
+
+        main {
+            max-width: 960px;
+            margin: 24px auto 48px;
+            padding: 0 16px;
+        }
+
+        #start-screen,
+        #results-panel,
+        .question-card,
+        .info-bar {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 18px;
+        }
+
+        #start-screen {
+            text-align: center;
+            padding: 36px 24px;
+        }
+
+        #start-screen h2 {
+            color: #1e3a8a;
+            font-size: 1.65rem;
+            margin-bottom: 10px;
+        }
+
+        .student-input-wrap {
+            max-width: 380px;
+            margin: 16px auto;
+        }
+
+        .student-input-wrap input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .plays-banner {
+            display: inline-block;
+            background: #eff6ff;
+            color: #1e3a8a;
+            border: 1px solid #bfdbfe;
+            border-radius: 999px;
+            padding: 8px 18px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .btn-play {
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            color: #fff;
+            font-size: 1.15rem;
+            padding: 14px 36px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        #quiz-container,
+        #results-panel {
+            display: none;
+        }
+
+        .info-bar {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 14px 18px;
+            color: var(--muted);
+        }
+
+        .badges {
+            display: flex;
+            gap: 8px;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: .78rem;
+            font-weight: 600;
+        }
+
+        .badge-prac {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-teo {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .q-number {
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+
+        .topic-tag {
+            font-size: .75rem;
+            color: var(--muted);
+            background: #f1f5f9;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .q-text {
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .diagram-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: center;
+            overflow-x: auto;
+        }
+
+        .options {
+            display: grid;
+            gap: 8px;
+        }
+
+        .option-label {
+            display: flex;
+            gap: 10px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .option-label:hover {
+            background: #eff6ff;
+            border-color: #3b82f6;
+        }
+
+        .option-label.correct {
+            background: var(--success-bg);
+            border-color: var(--success);
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .option-label.incorrect {
+            background: var(--danger-bg);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            display: none;
+            font-size: .9rem;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.ok {
+            background: var(--success-bg);
+            border-left: 4px solid var(--success);
+        }
+
+        .feedback.err {
+            background: var(--danger-bg);
+            border-left: 4px solid var(--danger);
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin: 24px 0;
+            flex-wrap: wrap;
+        }
+
+        .actions button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #1e3a8a;
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: var(--text);
+        }
+
+        #results-panel {
+            text-align: center;
+            border: 2px solid #1e3a8a;
+        }
+
+        .score-big {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #1e3a8a;
+            margin: 8px 0;
+        }
+
+        .stats-grid {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .stat-box {
+            background: var(--bg);
+            padding: 10px 16px;
+            border-radius: 10px;
+        }
+
+        .sync-status {
+            margin-top: 12px;
+            font-size: .88rem;
+            color: var(--muted);
+        }
+
+        .contact {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            padding: 4rem 1.5rem;
+        }
+
+        .contact h2 {
+            font-size: 2.2rem;
+            margin-bottom: .6rem;
+        }
+
+        .btn-contact {
+            display: inline-block;
+            background: #fff;
+            color: var(--primary);
+            padding: .8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 700;
+            margin-top: 1.2rem;
+        }
+
+        footer {
+            background: var(--dark);
+            color: #aaa;
+            text-align: center;
+            padding: 1.75rem 1rem;
+        }
+
+        @media (max-width:900px) {
+            .hamburger {
+                display: block;
+            }
+
+            #main-nav {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: #fff;
+                padding: 1rem 1.5rem;
+                box-shadow: 0 8px 15px rgba(0, 0, 0, .12);
+            }
+
+            #main-nav.open {
+                display: block;
+            }
+
+            #main-nav ul {
+                flex-direction: column;
+                gap: .9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="nav">
+            <a href="index.html" class="logo"><img src="imagine_images/302dea85-9346-4791-b65f-08988d4ec5e6.jpg"
+                    alt="Logo El Profe Herlan" />El Profe Herlan</a>
+            <button type="button" class="hamburger" id="hamburger" aria-label="Menú">☰</button>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="index.html#servicios">Servicios</a></li>
+                    <li><a href="estudiantes.html">Estudiantes</a></li>
+                    <li><a href="pizarra.html">Pizarra</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+            <a href="https://wa.me/50672237728" class="btn-wa" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+    </header>
+    <div class="practice-bar">
+        <div class="practice-bar-inner">
+            <div>
+                <h1>Práctica 6 de Física — Donovan (20 ítems)</h1>
+                <p>Órbitas, escalas gravitacionales y lectura de gráficos</p>
+            </div>
+            <div class="header-controls">
+                <div class="counter-pill"><span>Ingresos (Play)</span><strong id="header-play-count">0</strong></div>
+                <div class="timer-box" id="timer-box"><span>Tiempo restante</span><strong id="timer">60:00</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+    <main>
+        <section id="start-screen">
+            <h2>Práctica 6 — Donovan</h2>
+            <p>Al presionar <strong>Play</strong> se mezclarán las 20 preguntas y comenzará el temporizador de 60
+                minutos.</p>
+            <div class="student-input-wrap"><input type="text" id="student-name" value="Donovan" /></div>
+            <div class="plays-banner">Veces que has presionado Play: <span id="start-play-count">0</span></div>
+            <div><button type="button" class="btn-play" id="play-btn">▶ Play</button></div>
+        </section>
+        <section id="quiz-container">
+            <div class="info-bar">
+                <div><strong>Intento #<span id="current-attempt">0</span></strong> · Estudiante: <span
+                        id="active-student">Donovan</span></div>
+                <div class="badges"><span class="badge badge-prac">10 Prácticos</span><span class="badge badge-teo">10
+                        Teóricos</span></div>
+            </div>
+            <div id="results-panel">
+                <h2>Resultados de la Práctica 6</h2>
+                <div class="score-big" id="score-text">0 / 20</div>
+                <p id="grade-msg"></p>
+                <div class="stats-grid">
+                    <div class="stat-box"><strong>Prácticos:</strong> <span id="stat-prac">0/10</span></div>
+                    <div class="stat-box"><strong>Teóricos:</strong> <span id="stat-teo">0/10</span></div>
+                    <div class="stat-box"><strong>Porcentaje:</strong> <span id="stat-pct">0%</span></div>
+                </div>
+                <p class="sync-status" id="sync-status"></p>
+            </div>
+            <form id="quiz-form"></form>
+            <div class="actions">
+                <button type="button" class="btn-primary" id="submit-btn">Calificar práctica</button>
+                <button type="button" class="btn-secondary" id="replay-btn">▶ Play de nuevo (nuevo orden)</button>
+            </div>
+        </section>
+    </main>
+    <section id="contacto" class="contact">
+        <h2>¿Listo para empezar?</h2>
+        <p>Escríbeme por WhatsApp y cuéntame qué necesitas. ¡Te ayudo a lograr tus metas!</p>
+        <a href="https://wa.me/50672237728" class="btn-contact" target="_blank" rel="noopener">Contactar por
+            WhatsApp</a>
+        <p style="margin-top:1rem;opacity:.92;">WhatsApp: 7223-7728 | Presencial Cartago Centro • Tutorías Virtuales</p>
+    </section>
+    <footer>
+        <p>&copy; 2026 El Profe Herlan | Matemáticas y Física-Mate • Cartago, Costa Rica</p>
+    </footer>
+    <script>
+        const hamburger = document.getElementById('hamburger'), navMenu = document.getElementById('main-nav');
+        hamburger.addEventListener('click', () => navMenu.classList.toggle('open'));
+        document.querySelectorAll('#main-nav a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('open')));
+        const PRACTICA_NAME = 'Practica 6';
+        const STORAGE_KEY = 'herla_fisica_practica_3_play_count';
+        const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbw8eGreUuc0mFVhz50tDwbVy7G-Ia6Uqd7DUm5b9A_h4Qn21bV4TotZr6-VKNvEdRiP/exec';
+        const PRAC_TOTAL = 10, TEO_TOTAL = 10;
+        const SVG_DIAGRAMS = {
+            orbitSat: `<svg width="310" height="145" viewBox="0 0 310 145"><circle cx="150" cy="72" r="24" fill="#1d4ed8"/><ellipse cx="150" cy="72" rx="100" ry="44" fill="none" stroke="#64748b" stroke-dasharray="5,4" stroke-width="2"/><circle cx="250" cy="72" r="7" fill="#dc2626"/><text x="130" y="76" fill="#fff" font-size="11" font-weight="bold">Tierra</text><text x="182" y="34" fill="#0f172a" font-size="11" font-weight="bold">r = 6,77×10⁶ m</text></svg>`,
+            invSq: `<svg width="320" height="150" viewBox="0 0 320 150"><line x1="55" y1="125" x2="290" y2="125" stroke="#334155" stroke-width="2"/><line x1="55" y1="125" x2="55" y2="18" stroke="#334155" stroke-width="2"/><line x1="95" y1="30" x2="95" y2="125" stroke="#94a3b8" stroke-dasharray="4,4"/><line x1="175" y1="101" x2="175" y2="125" stroke="#94a3b8" stroke-dasharray="4,4"/><path d="M95,30 Q125,85 175,101 T275,116" fill="none" stroke="#dc2626" stroke-width="3"/><text x="12" y="34" fill="#0f172a" font-size="11">1200 N</text><text x="12" y="105" fill="#0f172a" font-size="11">300 N</text><text x="90" y="142" fill="#0f172a" font-size="11">r</text><text x="168" y="142" fill="#0f172a" font-size="11">2r</text></svg>`,
+            barGraph: `<svg width="320" height="145" viewBox="0 0 320 145"><line x1="50" y1="120" x2="295" y2="120" stroke="#334155" stroke-width="2"/><line x1="50" y1="120" x2="50" y2="20" stroke="#334155" stroke-width="2"/><rect x="85" y="42" width="44" height="78" fill="#1d4ed8"/><rect x="160" y="75" width="44" height="45" fill="#20c997"/><rect x="235" y="96" width="44" height="24" fill="#f59e0b"/><text x="86" y="136" fill="#0f172a" font-size="10">Tierra</text><text x="164" y="136" fill="#0f172a" font-size="10">Marte</text><text x="241" y="136" fill="#0f172a" font-size="10">Luna</text><text x="12" y="46" fill="#0f172a" font-size="10">735 N</text><text x="12" y="102" fill="#0f172a" font-size="10">121,5 N</text></svg>`
+        };
+        const BANK = [
+            { tipo: "Teórico", tema: "Órbitas", pregunta: "Si r orbital aumenta, rapidez orbital:", opciones: ["Disminuye.", "Aumenta.", "No cambia.", "Infinita."], correcta: 0, explicacion: "v = √(GM/r)." },
+            { tipo: "Teórico", tema: "Gravitación", pregunta: "Valor aproximado de G:", opciones: ["6,67 × 10⁻¹¹ N·m²/kg².", "9,8 m/s².", "3 × 10⁸ m/s.", "1,6 × 10⁻¹⁹ C."], correcta: 0, explicacion: "Constante universal." },
+            { tipo: "Teórico", tema: "Gráficos", pregunta: "Primer paso al leer un gráfico:", opciones: ["Revisar ejes, unidades y escala.", "Ignorar origen.", "Sumar valores.", "Cambiar escala."], correcta: 0, explicacion: "Evita errores." },
+            { tipo: "Teórico", tema: "Dinámica", pregunta: "Si ΣF = 0, el cuerpo puede estar:", opciones: ["En reposo o MRU.", "Solo en reposo.", "Solo acelerando.", "En caída libre."], correcta: 0, explicacion: "1.ª ley." },
+            { tipo: "Teórico", tema: "Peso", pregunta: "Menor peso en la Luna por:", opciones: ["Menor gLuna.", "Menor masa.", "Sin gravedad.", "Rotación."], correcta: 0, explicacion: "P = m·g." },
+            { tipo: "Teórico", tema: "Fricción", pregunta: "Se opone a la fuerza aplicada en piso rugoso:", opciones: ["Fricción.", "Peso.", "Gravedad.", "Inercia."], correcta: 0, explicacion: "Sentido opuesto." },
+            { tipo: "Teórico", tema: "Campo", pregunta: "r en g = GM/r² es:", opciones: ["Distancia al centro.", "Solo altura.", "Diámetro.", "Masa."], correcta: 0, explicacion: "r = R + h." },
+            { tipo: "Teórico", tema: "Escalas", pregunta: "Ambas masas duplicadas, igual r:", opciones: ["F se cuadruplica.", "F se duplica.", "No cambia.", "F/4."], correcta: 0, explicacion: "2·2 = 4." },
+            { tipo: "Teórico", tema: "DCL", pregunta: "Normal en plano inclinado (sin fuerzas extra):", opciones: ["mg·cosθ.", "mg·senθ.", "mg.", "0."], correcta: 0, explicacion: "Equilibrio en y." },
+            { tipo: "Teórico", tema: "Estrategia", pregunta: "Antes de despejar en Newton:", opciones: ["DCL y unidades.", "Adivinar.", "Ignorar signos.", "Omitir g."], correcta: 0, explicacion: "Ordena el cálculo." },
+            { tipo: "Práctico", tema: "Gráfica V–t", svg: SVG_DIAGRAMS.vtImg, pregunta: "Distancia recorrida en los primeros 5 s (intervalo I):", opciones: ["100 m", "75 m", "50 m", "150 m"], correcta: 0, explicacion: "((10+30)/2)·5 = 100 m." },
+            { tipo: "Práctico", tema: "Gráfica V–t", svg: SVG_DIAGRAMS.vtImg, pregunta: "Aceleración en el intervalo III (7–9 s):", opciones: ["-10 m/s²", "-20 m/s²", "10 m/s²", "20 m/s²"], correcta: 0, explicacion: "(20-40)/2 = -10 m/s²." },
+            { tipo: "Práctico", tema: "Gráfica d–t", svg: SVG_DIAGRAMS.dtImg, pregunta: "Velocidad en el primer segundo (0–1 s):", opciones: ["-2 m/s (2 m/s O)", "-3 m/s", "2 m/s", "0 m/s"], correcta: 0, explicacion: "(3-5)/1 = -2 m/s." },
+            { tipo: "Práctico", tema: "Gráfica d–t", svg: SVG_DIAGRAMS.dtImg, pregunta: "Velocidad en el intervalo II (1–3 s):", opciones: ["0 m/s", "-2 m/s", "3 m/s", "1,5 m/s"], correcta: 0, explicacion: "Tramo plano." },
+            { tipo: "Práctico", tema: "Campo", pregunta: "M = 5,97e24 kg, r = 6,77e6 m. g:", opciones: ["≈ 8,69 m/s²", "≈ 9,80 m/s²", "≈ 7,67 m/s²", "≈ 11,2 m/s²"], correcta: 0, explicacion: "GM/r² ≈ 8,69 m/s²." },
+            { tipo: "Práctico", tema: "Órbita", pregunta: "Mismo r = 6,77e6 m. Velocidad orbital:", opciones: ["≈ 7,67 km/s", "≈ 9,80 km/s", "≈ 11,2 km/s", "≈ 3,00 km/s"], correcta: 0, explicacion: "√(GM/r) ≈ 7,67 km/s." },
+            { tipo: "Práctico", tema: "Escala", pregunta: "F = 1 200 N; r se duplica. Nueva F:", opciones: ["300 N", "600 N", "2 400 N", "4 800 N"], correcta: 0, explicacion: "1 200/4 = 300 N." },
+            { tipo: "Práctico", tema: "2.ª Ley", pregunta: "m = 25 kg, a = 4 m/s². Fuerza neta:", opciones: ["100 N", "6,25 N", "29 N", "21 N"], correcta: 0, explicacion: "100 N." },
+            { tipo: "Práctico", tema: "Fricción", svg: SVG_DIAGRAMS.dclBlock, pregunta: "m = 12 kg, F = 60 N, fk = 29,4 N. a:", opciones: ["2,55 m/s²", "5,00 m/s²", "2,45 m/s²", "7,45 m/s²"], correcta: 0, explicacion: "2,55 m/s²." },
+            { tipo: "Práctico", tema: "Peso", pregunta: "m = 75 kg en Tierra (g = 9,8). Peso:", opciones: ["735 N", "75 N", "7,65 N", "121,5 N"], correcta: 0, explicacion: "735 N." },
+            { tipo: "Práctico", tema: "Peso lunar", pregunta: "m = 75 kg en Luna (g = 1,62). Peso:", opciones: ["121,5 N", "735 N", "46,3 N", "75 N"], correcta: 0, explicacion: "121,5 N." },
+            { tipo: "Práctico", tema: "Gravitación", pregunta: "m1=1e6, m2=2e6, r=100 m. F:", opciones: ["≈ 0,0133 N", "≈ 1,33 N", "≈ 6,67 N", "≈ 0,0013 N"], correcta: 0, explicacion: "≈ 0,0133 N." },
+            { tipo: "Práctico", tema: "Rapidez orbital", pregunta: "45 000 km en 100 min (en km/s):", opciones: ["7,5 km/s", "450 km/s", "4,5 km/s", "0,75 km/s"], correcta: 0, explicacion: "7,5 km/s." },
+            { tipo: "Práctico", tema: "Plano inclinado", svg: SVG_DIAGRAMS.inclined, pregunta: "m = 10 kg, θ = 30°, g = 9,8. P∥:", opciones: ["49,0 N", "84,9 N", "98,0 N", "30,0 N"], correcta: 0, explicacion: "49,0 N." },
+            { tipo: "Práctico", tema: "Normal inclinado", svg: SVG_DIAGRAMS.inclined, pregunta: "m = 10 kg, θ = 30°, g = 9,8. N:", opciones: ["84,9 N", "49,0 N", "98,0 N", "50,0 N"], correcta: 0, explicacion: "≈ 84,9 N." }
+        ];
+        const getCount = () => parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10) || 0;
+        const setUI = (c, s) => { ['header-play-count', 'start-play-count', 'current-attempt'].forEach(id => document.getElementById(id).textContent = c); if (s) document.getElementById('active-student').textContent = s; };
+        const shuffle = a => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[r[i], r[j]] = [r[j], r[i]]; } return r; };
+        let cur = [], timer = null, left = 3600, done = false, sent = false, student = 'Donovan', attempt = 0;
+        const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+        function startTimer() { clearInterval(timer); left = 3600; const el = document.getElementById('timer'), box = document.getElementById('timer-box'); box.classList.remove('timer-warning'); el.textContent = fmt(left); timer = setInterval(() => { if (done) return clearInterval(timer); left--; el.textContent = fmt(left); if (left <= 300) box.classList.add('timer-warning'); if (left <= 0) { clearInterval(timer); grade(); } }, 1000); }
+        function startPlay() {
+            student = document.getElementById('student-name').value.trim() || 'Donovan';
+            attempt = getCount() + 1; localStorage.setItem(STORAGE_KEY, String(attempt)); setUI(attempt, student);
+            done = false; sent = false; document.getElementById('start-screen').style.display = 'none'; document.getElementById('quiz-container').style.display = 'block';
+            document.getElementById('results-panel').style.display = 'none'; document.getElementById('submit-btn').disabled = false;
+            cur = shuffle(BANK).map(q => ({ ...q, opts: shuffle(q.opciones.map((t, i) => ({ t, ok: i === q.correcta }))) }));
+            const f = document.getElementById('quiz-form'); f.innerHTML = '';
+            cur.forEach((q, qi) => { const d = document.createElement('div'); d.className = 'question-card'; const dh = q.svg ? `<div class="diagram-box">${q.svg}</div>` : ''; d.innerHTML = `<div class="question-header"><span class="q-number">Pregunta ${qi + 1} de ${cur.length}</span><div><span class="topic-tag">${q.tema}</span> <span class="badge ${q.tipo === 'Práctico' ? 'badge-prac' : 'badge-teo'}">${q.tipo}</span></div></div><div class="q-text">${q.pregunta}</div>${dh}<div class="options">${q.opts.map((o, oi) => `<label class="option-label" id="o-${qi}-${oi}"><input type="radio" name="q${qi}" value="${oi}"/><span>${o.t}</span></label>`).join('')}</div><div class="feedback" id="fb-${qi}"></div>`; f.appendChild(d); });
+            startTimer(); window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function grade() {
+            if (done) return; done = true; clearInterval(timer); document.getElementById('submit-btn').disabled = true;
+            let tot = 0, p = 0, t = 0;
+            cur.forEach((q, qi) => { const sel = document.querySelector(`input[name="q${qi}"]:checked`), idx = sel ? +sel.value : -1, fb = document.getElementById(`fb-${qi}`); q.opts.forEach((o, oi) => { const l = document.getElementById(`o-${qi}-${oi}`); l.querySelector('input').disabled = true; if (o.ok) l.classList.add('correct'); else if (oi === idx) l.classList.add('incorrect'); }); const ok = idx !== -1 && q.opts[idx].ok; if (ok) { tot++; if (q.tipo === 'Práctico') p++; else t++; fb.className = 'feedback show ok'; fb.innerHTML = `<strong>¡Correcto!</strong> ${q.explicacion}`; } else { fb.className = 'feedback show err'; fb.innerHTML = `<strong>${idx === -1 ? 'Sin responder.' : 'Incorrecto.'}</strong> ${q.explicacion}`; } });
+            const pct = Math.round(tot / cur.length * 100);
+            document.getElementById('score-text').textContent = `${tot} / ${cur.length}`; document.getElementById('stat-prac').textContent = `${p}/${PRAC_TOTAL}`; document.getElementById('stat-teo').textContent = `${t}/${TEO_TOTAL}`; document.getElementById('stat-pct').textContent = `${pct}%`;
+            document.getElementById('grade-msg').textContent = pct >= 85 ? '¡Excelente!' : pct >= 70 ? 'Buen avance.' : 'Repasa las explicaciones.';
+            document.getElementById('results-panel').style.display = 'block';
+            if (!sent) { sent = true; fetch(WEBHOOK_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ practica: PRACTICA_NAME, fecha: new Date().toISOString(), estudiante: student, intento: attempt, evento: 'CALIFICAR_PRACTICA', nota: `${tot}/${cur.length} (${pct}%)` }) }).then(() => document.getElementById('sync-status').textContent = 'Registro enviado a Google Sheets.'); }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        document.getElementById('play-btn').addEventListener('click', startPlay); document.getElementById('replay-btn').addEventListener('click', startPlay); document.getElementById('submit-btn').addEventListener('click', grade);
+        attempt = getCount(); setUI(attempt, student);
+    </script>
+</body>
+
+</html>
