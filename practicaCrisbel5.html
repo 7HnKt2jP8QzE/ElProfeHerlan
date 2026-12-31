@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Práctica Integral 2 (25 ítems) | El Profe Herlan</title>
+    <link rel="icon" href="imagine_images/302dea85-9346-4791-b65f-08988d4ec5e6.jpg" type="image/jpeg" />
+    <style>
+        :root {
+            --primary: #0d6efd;
+            --primary-dark: #0a58ca;
+            --secondary: #20c997;
+            --dark: #1a1a2e;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --success: #15803d;
+            --success-bg: #dcfce7;
+            --danger: #b91c1c;
+            --danger-bg: #fee2e2;
+            --border: #cbd5e1;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            line-height: 1.05;
+            margin: 0 0.16em;
+            font-size: 0.86em;
+        }
+
+        .frac .num {
+            padding: 0 0.25em 0.12em;
+            border-bottom: 1.5px solid currentColor;
+        }
+
+        .frac .den {
+            padding: 0.14em 0.25em 0;
+        }
+
+        .site-header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 200;
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.85rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            font-size: 1.35rem;
+            color: var(--primary);
+        }
+
+        .logo img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary);
+            padding: 0.25rem 0.5rem;
+        }
+
+        #main-nav ul {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        #main-nav a {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .btn-wa {
+            background: var(--primary);
+            color: #fff;
+            padding: 0.65rem 1.35rem;
+            border-radius: 50px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .practice-bar {
+            background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+            color: #fff;
+            padding: 14px 20px;
+        }
+
+        .practice-bar-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .practice-bar h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .practice-bar p {
+            font-size: 0.86rem;
+            opacity: 0.92;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .counter-pill,
+        .timer-box {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 10px;
+            padding: 6px 14px;
+            text-align: center;
+            min-width: 118px;
+        }
+
+        .counter-pill span,
+        .timer-box span {
+            display: block;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        .counter-pill strong {
+            font-size: 1.15rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-box strong {
+            font-size: 1.3rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-warning {
+            background: #dc2626 !important;
+            border-color: #fecaca !important;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.03);
+            }
+        }
+
+        main {
+            max-width: 960px;
+            margin: 24px auto 48px;
+            padding: 0 16px;
+        }
+
+        #start-screen {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 36px 24px;
+            text-align: center;
+        }
+
+        #start-screen h2 {
+            color: #1e3a8a;
+            font-size: 1.65rem;
+            margin-bottom: 10px;
+        }
+
+        #start-screen p {
+            color: var(--muted);
+            max-width: 620px;
+            margin: 0 auto 20px;
+        }
+
+        .student-input-wrap {
+            max-width: 380px;
+            margin: 0 auto 18px;
+        }
+
+        .student-input-wrap input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .plays-banner {
+            display: inline-flex;
+            gap: 8px;
+            background: #eff6ff;
+            color: #1e3a8a;
+            border: 1px solid #bfdbfe;
+            border-radius: 999px;
+            padding: 8px 18px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .btn-play {
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            color: #fff;
+            font-size: 1.15rem;
+            padding: 14px 36px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        #quiz-container {
+            display: none;
+        }
+
+        .info-bar {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.92rem;
+            color: var(--muted);
+        }
+
+        .badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .badge-ec {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-tr {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-pt {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .question-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .q-number {
+            font-weight: 700;
+            color: #1e3a8a;
+            font-size: 0.95rem;
+        }
+
+        .q-meta {
+            display: flex;
+            gap: 6px;
+        }
+
+        .topic-tag {
+            font-size: 0.75rem;
+            color: var(--muted);
+            background: #f1f5f9;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .q-text {
+            font-size: 1rem;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .options {
+            display: grid;
+            gap: 8px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .option-label:hover {
+            background: #eff6ff;
+            border-color: #3b82f6;
+        }
+
+        .option-label input[type="radio"] {
+            flex-shrink: 0;
+            accent-color: #1e3a8a;
+        }
+
+        .option-label.correct {
+            background: var(--success-bg);
+            border-color: var(--success);
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .option-label.incorrect {
+            background: var(--danger-bg);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .feedback {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.ok {
+            background: var(--success-bg);
+            color: #14532d;
+            border-left: 4px solid var(--success);
+        }
+
+        .feedback.err {
+            background: var(--danger-bg);
+            color: #7f1d1d;
+            border-left: 4px solid var(--danger);
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin: 28px 0;
+            flex-wrap: wrap;
+        }
+
+        .actions button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #1e3a8a;
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: var(--text);
+        }
+
+        #results-panel {
+            display: none;
+            background: var(--card);
+            border: 2px solid #1e3a8a;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        #results-panel h2 {
+            color: #1e3a8a;
+            margin-bottom: 8px;
+        }
+
+        .score-big {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 10px 0;
+        }
+
+        .stats-grid {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .stat-box {
+            background: var(--bg);
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .sync-status {
+            margin-top: 12px;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .contact {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            padding: 4rem 1.5rem;
+        }
+
+        .contact .btn-contact {
+            display: inline-block;
+            background: #fff;
+            color: var(--primary);
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 700;
+            margin-top: 1.25rem;
+        }
+
+        footer {
+            background: var(--dark);
+            color: #aaa;
+            text-align: center;
+            padding: 1.75rem 1rem;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 900px) {
+            .hamburger {
+                display: block;
+            }
+
+            #main-nav {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: #fff;
+                padding: 1rem 1.5rem;
+            }
+
+            #main-nav.open {
+                display: block;
+            }
+
+            #main-nav ul {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="nav">
+            <a href="index.html" class="logo"><img src="imagine_images/302dea85-9346-4791-b65f-08988d4ec5e6.jpg"
+                    alt="Logo El Profe Herlan" />El Profe Herlan</a>
+            <button type="button" class="hamburger" id="hamburger" aria-label="Menú">☰</button>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="index.html#servicios">Servicios</a></li>
+                    <li><a href="estudiantes.html">Estudiantes</a></li>
+                    <li><a href="pizarra.html">Pizarra</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+            <a href="https://wa.me/50672237728" class="btn-wa" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+    </header>
+
+    <div class="practice-bar">
+        <div class="practice-bar-inner">
+            <div>
+                <h1>Práctica Integral 2 (10.° Nivel) — 25 ítems</h1>
+                <p>9 Ecuación/Distancia/Diámetro · 8 Traslaciones · 8 Posición del punto</p>
+            </div>
+            <div class="header-controls">
+                <div class="counter-pill"><span>Ingresos (Play)</span><strong id="header-play-count">0</strong></div>
+                <div class="timer-box" id="timer-box"><span>Tiempo restante</span><strong id="timer">60:00</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section id="start-screen">
+            <h2>Listo para iniciar la Práctica Integral 2</h2>
+            <p>Al presionar <strong>Play</strong> se mezclarán las 25 preguntas y comenzará el temporizador de 60
+                minutos. Al pulsar <strong>Calificar práctica</strong> se enviará el registro a Google Sheets.</p>
+            <div class="student-input-wrap"><input type="text" id="student-name"
+                    placeholder="Nombre del estudiante (opcional)" /></div>
+            <div class="plays-banner">Veces que has presionado Play: <span id="start-play-count">0</span></div>
+            <div><button type="button" class="btn-play" id="play-btn">▶ Play</button></div>
+        </section>
+
+        <section id="quiz-container">
+            <div class="info-bar">
+                <div><strong>Intento #<span id="current-attempt">0</span></strong> · Estudiante: <span
+                        id="active-student">Anónimo</span></div>
+                <div class="badges"><span class="badge badge-ec">9 Ecuación/Distancia</span><span
+                        class="badge badge-tr">8 Traslaciones</span><span class="badge badge-pt">8 Posición del
+                        punto</span></div>
+            </div>
+            <div id="results-panel">
+                <h2>Resultados de la Práctica Integral 2</h2>
+                <div class="score-big" id="score-text">0 / 25</div>
+                <p id="grade-msg"></p>
+                <div class="stats-grid">
+                    <div class="stat-box"><strong>Ecuación/Distancia:</strong> <span id="stat-ec">0/9</span></div>
+                    <div class="stat-box"><strong>Traslaciones:</strong> <span id="stat-tr">0/8</span></div>
+                    <div class="stat-box"><strong>Posición punto:</strong> <span id="stat-pt">0/8</span></div>
+                    <div class="stat-box"><strong>Porcentaje:</strong> <span id="stat-pct">0%</span></div>
+                </div>
+                <p class="sync-status" id="sync-status"></p>
+            </div>
+            <form id="quiz-form"></form>
+            <div class="actions">
+                <button type="button" class="btn-primary" id="submit-btn">Calificar práctica</button>
+                <button type="button" class="btn-secondary" id="replay-btn">▶ Play de nuevo (nuevo orden)</button>
+            </div>
+        </section>
+    </main>
+
+    <section id="contacto" class="contact">
+        <div class="container">
+            <h2>¿Listo para empezar?</h2>
+            <p>Escríbeme por WhatsApp y cuéntame qué necesitas. ¡Te ayudo a lograr tus metas!</p>
+            <a href="https://wa.me/50672237728" class="btn-contact" target="_blank" rel="noopener">Contactar por
+                WhatsApp</a>
+            <p style="margin-top:1rem; opacity:.92;">WhatsApp: 7223-7728 | Presencial Cartago Centro • Tutorías
+                Virtuales</p>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; 2026 El Profe Herlan | Matemáticas y Física-Mate • Cartago, Costa Rica</p>
+    </footer>
+
+    <script>
+        (function () {
+            const hamburger = document.getElementById('hamburger'), navMenu = document.getElementById('main-nav');
+            if (hamburger && navMenu) { hamburger.addEventListener('click', () => navMenu.classList.toggle('open')); document.querySelectorAll('#main-nav a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('open'))); }
+            const PRACTICA_NAME = 'Practica 5';
+            const STORAGE_KEY = 'herla_mate_circunferencia_p3_play_count';
+            const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbykRhA1J240pBU8eFQWxe2rb1NjGoWov6J1QsfFrBlfkXLgNjyG0ykdhCWq8tNVhefF/exec';
+            const frac = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+            const fmt = (t) => String(t).replace(/(\d+)\/(\d+)/g, (_, n, d) => frac(n, d));
+
+            const BANK = [
+                // Ecuación, centro, radio, diámetro y distancia entre puntos (9 ítems)
+                { tipo: "ec", tema: "Centro, radio y diámetro", pregunta: "Dada la circunferencia cuya ecuación es (x + 1)² + (y + 6)² = 100, determine las coordenadas de su centro, la medida de su radio y la medida de su diámetro.", opciones: ["C(-1,-6), r=10, d=20", "C(1,6), r=10, d=20", "C(-1,-6), r=100, d=200", "C(-1,-6), r=10, d=10"], correcta: 0, explicacion: "r = 10 y d = 20." },
+                { tipo: "ec", tema: "Centro, radio y diámetro", pregunta: "Dada la circunferencia cuya ecuación es (x - 8)² + y² = 64, determine las coordenadas de su centro, la medida de su radio y la medida de su diámetro.", opciones: ["C(8,0), r=8, d=16", "C(-8,0), r=8, d=16", "C(0,8), r=8, d=16", "C(8,0), r=8, d=8"], correcta: 0, explicacion: "r = 8 y d = 16." },
+                { tipo: "ec", tema: "Centro, radio y diámetro", pregunta: "Dada la circunferencia cuya ecuación es (x - 2)² + (y - 9)² = 1, determine las coordenadas de su centro, la medida de su radio y la medida de su diámetro.", opciones: ["C(2,9), r=1, d=2", "C(-2,-9), r=1, d=2", "C(2,9), r=1, d=1", "C(2,9), r=2, d=4"], correcta: 0, explicacion: "r = 1 y d = 2." },
+                { tipo: "ec", tema: "Ecuación y diámetro", pregunta: "Determine la ecuación canónica y la medida del diámetro de la circunferencia con centro en el punto O(6, -3) y radio r = 2.", opciones: ["(x-6)² + (y+3)² = 4, d = 4", "(x+6)² + (y-3)² = 4, d = 4", "(x-6)² + (y+3)² = 2, d = 4", "(x-6)² + (y+3)² = 4, d = 2"], correcta: 0, explicacion: "r² = 4 y d = 4." },
+                { tipo: "ec", tema: "Ecuación y diámetro", pregunta: "Determine la ecuación canónica y la medida del diámetro de la circunferencia con centro en el punto O(-7, -2) y radio r = 9.", opciones: ["(x+7)² + (y+2)² = 81, d = 18", "(x-7)² + (y-2)² = 81, d = 18", "(x+7)² + (y+2)² = 9, d = 18", "(x+7)² + (y+2)² = 81, d = 9"], correcta: 0, explicacion: "r² = 81 y d = 18." },
+                { tipo: "ec", tema: "Distancia como radio", pregunta: "Una circunferencia tiene su centro en O(1, 2) y contiene al punto P(4, 6). Halle la ecuación de la circunferencia y la medida de su diámetro.", opciones: ["(x-1)² + (y-2)² = 25, d = 10", "(x+1)² + (y+2)² = 25, d = 10", "(x-1)² + (y-2)² = 5, d = 10", "(x-1)² + (y-2)² = 100, d = 20"], correcta: 0, explicacion: "r = √(3²+4²) = 5 ⇒ r² = 25, d = 10." },
+                { tipo: "ec", tema: "Distancia como radio", pregunta: "Una circunferencia tiene su centro en O(-2, 3) y contiene al punto A(4, 11). Halle la ecuación de la circunferencia y la medida de su diámetro.", opciones: ["(x+2)² + (y-3)² = 100, d = 20", "(x-2)² + (y+3)² = 100, d = 20", "(x+2)² + (y-3)² = 10, d = 20", "(x+2)² + (y-3)² = 64, d = 16"], correcta: 0, explicacion: "r = √(6²+8²) = 10 ⇒ r² = 100, d = 20." },
+                { tipo: "ec", tema: "Distancia como radio", pregunta: "Una circunferencia tiene su centro en O(5, -1) y contiene al punto B(8, 3). Halle la ecuación de la circunferencia y la medida de su diámetro.", opciones: ["(x-5)² + (y+1)² = 25, d = 10", "(x+5)² + (y-1)² = 25, d = 10", "(x-5)² + (y+1)² = 5, d = 10", "(x-5)² + (y+1)² = 36, d = 12"], correcta: 0, explicacion: "r = 5 ⇒ r² = 25, d = 10." },
+                { tipo: "ec", tema: "Distancia como radio", pregunta: "Una circunferencia tiene su centro en O(0, 0) y contiene al punto Q(-6, -8). Halle la ecuación de la circunferencia y la medida de su diámetro.", opciones: ["x² + y² = 100, d = 20", "x² + y² = 10, d = 20", "(x+6)² + (y+8)² = 100, d = 20", "x² + y² = 14, d = 28"], correcta: 0, explicacion: "r = 10 ⇒ r² = 100, d = 20." },
+
+                // Traslaciones (8 ítems)
+                { tipo: "tr", tema: "Traslación", pregunta: "Traslade la circunferencia cuya ecuación es (x + 3)² + (y - 2)² = 36 según el vector v = (-4, 9). ¿Cuál es la ecuación resultante?", opciones: ["(x+7)² + (y-11)² = 36", "(x-1)² + (y+7)² = 36", "(x+7)² + (y+7)² = 36", "(x+1)² + (y-11)² = 36"], correcta: 0, explicacion: "C'(-7, 11)." },
+                { tipo: "tr", tema: "Traslación", pregunta: "Traslade la circunferencia cuya ecuación es (x - 8)² + (y + 5)² = 16 según el vector v = (8, -3). ¿Cuál es la ecuación resultante?", opciones: ["x² + (y+8)² = 16", "(x-16)² + (y+2)² = 16", "x² + (y-8)² = 16", "(x+8)² + (y+8)² = 16"], correcta: 0, explicacion: "C'(0, -8)." },
+                { tipo: "tr", tema: "Traslación", pregunta: "Traslade la circunferencia cuya ecuación es (x + 9)² + y² = 49 según el vector v = (-5, -6). ¿Cuál es la ecuación resultante?", opciones: ["(x+14)² + (y+6)² = 49", "(x+4)² + (y-6)² = 49", "(x-14)² + (y+6)² = 49", "(x+14)² + (y-6)² = 49"], correcta: 0, explicacion: "C'(-14, -6)." },
+                { tipo: "tr", tema: "Traslación", pregunta: "Traslade la circunferencia cuya ecuación es (x - 4)² + (y - 1)² = 25 según el vector v = (2, 7). ¿Cuál es la ecuación resultante?", opciones: ["(x-6)² + (y-8)² = 25", "(x-2)² + (y+6)² = 25", "(x+6)² + (y+8)² = 25", "(x-6)² + (y+8)² = 25"], correcta: 0, explicacion: "C'(6, 8)." },
+                { tipo: "tr", tema: "Traslación", pregunta: "Traslade la circunferencia cuya ecuación es (x + 6)² + (y + 4)² = 9 según el vector v = (6, 4). ¿Cuál es la ecuación resultante?", opciones: ["x² + y² = 9", "(x+12)² + (y+8)² = 9", "x² + y² = 3", "(x-12)² + (y-8)² = 9"], correcta: 0, explicacion: "C'(0, 0)." },
+                { tipo: "tr", tema: "Nuevo centro", pregunta: "Traslade la circunferencia cuya ecuación es x² + y² = 81 de modo que su nuevo centro sea el punto (-3, 5). ¿Cuál es su nueva ecuación?", opciones: ["(x+3)² + (y-5)² = 81", "(x-3)² + (y+5)² = 81", "(x+3)² + (y+5)² = 81", "x² + y² = 81"], correcta: 0, explicacion: "Conserva r² = 81." },
+                { tipo: "tr", tema: "Traslación", pregunta: "Traslade la circunferencia cuya ecuación es (x - 5)² + (y + 2)² = 36 según el vector v = (-1, -4). ¿Cuál es la ecuación resultante?", opciones: ["(x-4)² + (y+6)² = 36", "(x-6)² + (y-2)² = 36", "(x+4)² + (y+6)² = 36", "(x-4)² + (y-6)² = 36"], correcta: 0, explicacion: "C'(4, -6)." },
+                { tipo: "tr", tema: "Traslación", pregunta: "Traslade la circunferencia cuya ecuación es (x + 1)² + (y - 7)² = 4 según el vector v = (3, -2). ¿Cuál es la ecuación resultante?", opciones: ["(x-4)² + (y-5)² = 4", "(x+4)² + (y-9)² = 4", "(x-4)² + (y+5)² = 4", "(x+2)² + (y-5)² = 4"], correcta: 0, explicacion: "C'(4, 5)." },
+
+                // Posición del punto (8 ítems)
+                { tipo: "pt", tema: "Posición del punto", pregunta: "Con base en la circunferencia (x - 1)² + (y - 2)² = 25, ¿dónde se ubica el punto P(4, 6)?", opciones: ["Sobre la circunferencia", "Interior", "Exterior", "En el centro"], correcta: 0, explicacion: "d² = 9 + 16 = 25 = r²." },
+                { tipo: "pt", tema: "Posición del punto", pregunta: "Con base en la circunferencia (x - 1)² + (y - 2)² = 25, ¿dónde se ubica el punto Q(1, 3)?", opciones: ["Interior", "Exterior", "Sobre la circunferencia", "En el centro"], correcta: 0, explicacion: "d² = 0 + 1 = 1 < 25." },
+                { tipo: "pt", tema: "Posición del punto", pregunta: "Con base en la circunferencia (x - 1)² + (y - 2)² = 25, ¿dónde se ubica el punto R(7, 8)?", opciones: ["Exterior", "Interior", "Sobre la circunferencia", "En el centro"], correcta: 0, explicacion: "d² = 36 + 36 = 72 > 25." },
+                { tipo: "pt", tema: "Posición del punto", pregunta: "Con base en la circunferencia x² + y² = 100, ¿dónde se ubica el punto A(6, -8)?", opciones: ["Sobre la circunferencia", "Interior", "Exterior", "En el centro"], correcta: 0, explicacion: "d² = 36 + 64 = 100 = r²." },
+                { tipo: "pt", tema: "Posición del punto", pregunta: "Con base en la circunferencia x² + y² = 100, ¿dónde se ubica el punto B(5, 5)?", opciones: ["Interior", "Exterior", "Sobre la circunferencia", "En el centro"], correcta: 0, explicacion: "d² = 50 < 100." },
+                { tipo: "pt", tema: "Posición del punto", pregunta: "Con base en la circunferencia x² + y² = 100, ¿dónde se ubica el punto M(10, 1)?", opciones: ["Exterior", "Interior", "Sobre la circunferencia", "En el centro"], correcta: 0, explicacion: "d² = 101 > 100." },
+                { tipo: "pt", tema: "Posición del punto", pregunta: "Con base en la circunferencia (x + 2)² + (y - 3)² = 16, ¿dónde se ubica el punto N(-2, 1)?", opciones: ["Interior", "Exterior", "Sobre la circunferencia", "En el centro"], correcta: 0, explicacion: "d² = 0 + 4 = 4 < 16." },
+                { tipo: "pt", tema: "Posición del punto", pregunta: "Con base en la circunferencia (x + 2)² + (y - 3)² = 16, ¿dónde se ubica el punto S(5, 3)?", opciones: ["Exterior", "Interior", "Sobre la circunferencia", "En el centro"], correcta: 0, explicacion: "d² = 49 + 0 = 49 > 16." }
+            ];
+
+            function getPlayCount() { try { return parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10) || 0; } catch (_) { return 0; } }
+            function setPlayCount(v) { try { localStorage.setItem(STORAGE_KEY, String(v)); } catch (_) { } }
+            let activeStudent = 'Anónimo', activeAttempt = getPlayCount(), currentQuestions = [], timerInterval = null, timeLeft = 3600, submitted = false, recordSent = false;
+
+            function updateCounterUI(count, name) {
+                document.getElementById('header-play-count').textContent = count;
+                document.getElementById('start-play-count').textContent = count;
+                document.getElementById('current-attempt').textContent = count;
+                if (name) document.getElementById('active-student').textContent = name;
+            }
+            updateCounterUI(activeAttempt, activeStudent);
+
+            function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; }
+            const fmtTime = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+
+            function startTimer() {
+                clearInterval(timerInterval); timeLeft = 3600;
+                const el = document.getElementById('timer'), box = document.getElementById('timer-box');
+                box.classList.remove('timer-warning'); el.textContent = fmtTime(timeLeft);
+                timerInterval = setInterval(() => {
+                    if (submitted) return clearInterval(timerInterval);
+                    timeLeft--; el.textContent = fmtTime(timeLeft);
+                    if (timeLeft <= 300) box.classList.add('timer-warning');
+                    if (timeLeft <= 0) { clearInterval(timerInterval); gradeQuiz(); }
+                }, 1000);
+            }
+
+            function startPractice() {
+                activeStudent = document.getElementById('student-name').value.trim() || 'Anónimo';
+                activeAttempt = getPlayCount() + 1; setPlayCount(activeAttempt); updateCounterUI(activeAttempt, activeStudent);
+                submitted = false; recordSent = false;
+                document.getElementById('start-screen').style.display = 'none'; document.getElementById('quiz-container').style.display = 'block';
+                document.getElementById('results-panel').style.display = 'none'; document.getElementById('submit-btn').disabled = false;
+                currentQuestions = shuffle(BANK).map(q => ({ ...q, opts: shuffle(q.opciones.map((t, i) => ({ t, ok: i === q.correcta }))) }));
+                const form = document.getElementById('quiz-form'); form.innerHTML = '';
+                currentQuestions.forEach((q, i) => {
+                    const badge = q.tipo === 'ec' ? ['badge-ec', 'Ecuación/Distancia'] : q.tipo === 'tr' ? ['badge-tr', 'Traslaciones'] : ['badge-pt', 'Posición punto'];
+                    const card = document.createElement('div'); card.className = 'question-card';
+                    card.innerHTML = `<div class="question-header"><span class="q-number">Pregunta ${i + 1} de 25</span><div class="q-meta"><span class="topic-tag">${q.tema}</span><span class="badge ${badge[0]}">${badge[1]}</span></div></div><div class="q-text">${fmt(q.pregunta)}</div><div class="options">${q.opts.map((o, j) => `<label class="option-label" id="opt-${i}-${j}"><input type="radio" name="q${i}" value="${j}" /><span>${fmt(o.t)}</span></label>`).join('')}</div><div class="feedback" id="fb-${i}"></div>`;
+                    form.appendChild(card);
+                });
+                startTimer(); window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function enviarRegistroEnNube(estudiante, intento, evento, nota) {
+                const statusEl = document.getElementById('sync-status');
+                if (!WEBHOOK_URL) return;
+                const fecha = new Date().toISOString();
+                fetch(WEBHOOK_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ practica: PRACTICA_NAME, Fecha: fecha, Estudiante: estudiante, Intendo_Play: intento, Evento: evento, Nota: nota, fecha, estudiante, intento, play: intento, evento, nota }) })
+                    .then(() => { if (statusEl) statusEl.textContent = `Registro enviado a "${PRACTICA_NAME}".`; })
+                    .catch(() => { if (statusEl) statusEl.textContent = 'No se pudo confirmar el envío.'; });
+            }
+
+            function gradeQuiz() {
+                if (submitted) return; submitted = true; clearInterval(timerInterval); document.getElementById('submit-btn').disabled = true;
+                let okTotal = 0, okEc = 0, okTr = 0, okPt = 0;
+                currentQuestions.forEach((q, i) => {
+                    const sel = document.querySelector(`input[name="q${i}"]:checked`), selIdx = sel ? parseInt(sel.value, 10) : -1, fb = document.getElementById(`fb-${i}`);
+                    q.opts.forEach((o, j) => { const lbl = document.getElementById(`opt-${i}-${j}`); lbl.querySelector('input').disabled = true; if (o.ok) lbl.classList.add('correct'); else if (j === selIdx) lbl.classList.add('incorrect'); });
+                    const hit = selIdx !== -1 && q.opts[selIdx].ok;
+                    if (hit) { okTotal++; if (q.tipo === 'ec') okEc++; else if (q.tipo === 'tr') okTr++; else okPt++; fb.className = 'feedback show ok'; fb.innerHTML = `<strong>¡Correcto!</strong> ${fmt(q.explicacion)}`; }
+                    else { fb.className = 'feedback show err'; fb.innerHTML = `<strong>${selIdx === -1 ? 'Sin responder.' : 'Incorrecto.'}</strong> ${fmt(q.explicacion)}`; }
+                });
+                const pct = Math.round((okTotal / 25) * 100);
+                document.getElementById('score-text').textContent = `${okTotal} / 25`; document.getElementById('stat-ec').textContent = `${okEc}/9`; document.getElementById('stat-tr').textContent = `${okTr}/8`; document.getElementById('stat-pt').textContent = `${okPt}/8`; document.getElementById('stat-pct').textContent = `${pct}%`;
+                document.getElementById('grade-msg').textContent = pct >= 85 ? '¡Excelente!' : pct >= 70 ? 'Buen trabajo.' : 'Sigue practicando.';
+                document.getElementById('results-panel').style.display = 'block';
+                if (!recordSent) { recordSent = true; enviarRegistroEnNube(activeStudent, activeAttempt || 1, 'CALIFICAR_PRACTICA', `Nota: ${okTotal}/25 (${pct}%) · EC ${okEc}/9 · TR ${okTr}/8 · PT ${okPt}/8`); }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            document.getElementById('play-btn').addEventListener('click', startPractice);
+            document.getElementById('replay-btn').addEventListener('click', startPractice);
+            document.getElementById('submit-btn').addEventListener('click', gradeQuiz);
+        })();
+    </script>
+</body>
+
+</html>

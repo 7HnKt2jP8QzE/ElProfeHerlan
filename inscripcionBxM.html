@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inscripción BxM — El Profe Herlan</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    header h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.6rem;
+      color: var(--primary);
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    button {
+      width: 100%;
+      margin-top: 1.25rem;
+      padding: 0.85rem;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    button:hover { background: var(--primary-hover); }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .msg {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .msg.ok { display: block; background: var(--ok-bg); color: var(--ok-text); }
+    .msg.err { display: block; background: var(--err-bg); color: var(--err-text); }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <header>
+      <h1>El Profe Herlan</h1>
+      <p>Formulario de Inscripción — Bachillerato por Madurez</p>
+    </header>
+
+    <form id="form-inscripcion">
+      <div class="grid">
+        <div class="field">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" required placeholder="Ej. María" />
+        </div>
+
+        <div class="field">
+          <label for="apellidos">Apellidos</label>
+          <input type="text" id="apellidos" required placeholder="Ej. González Pérez" />
+        </div>
+
+        <div class="field">
+          <label for="edad">Edad</label>
+          <input type="number" id="edad" min="15" max="100" required placeholder="Ej. 22" />
+        </div>
+
+        <div class="field">
+          <label for="whatsapp">Número de WhatsApp (será tu usuario)</label>
+          <input type="tel" id="whatsapp" required placeholder="Ej. 88887777" />
+        </div>
+
+        <div class="field">
+          <label for="contrasena">Contraseña</label>
+          <input type="password" id="contrasena" minlength="4" required placeholder="Mínimo 4 caracteres" />
+        </div>
+
+        <div class="field">
+          <label for="nacionalidad">Nacionalidad</label>
+          <input type="text" id="nacionalidad" required value="Costarricense" />
+        </div>
+
+        <div class="field">
+          <label for="provincia">Provincia</label>
+          <select id="provincia" required>
+            <option value="">Selecciona una provincia</option>
+            <option value="San José">San José</option>
+            <option value="Alajuela">Alajuela</option>
+            <option value="Cartago">Cartago</option>
+            <option value="Heredia">Heredia</option>
+            <option value="Guanacaste">Guanacaste</option>
+            <option value="Puntarenas">Puntarenas</option>
+            <option value="Limón">Limón</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="canton">Cantón</label>
+          <input type="text" id="canton" required placeholder="Ej. Montes de Oca" />
+        </div>
+
+        <div class="field full">
+          <label for="distrito">Distrito donde vive</label>
+          <input type="text" id="distrito" required placeholder="Ej. San Pedro" />
+        </div>
+      </div>
+
+      <button type="submit" id="btn-enviar">Completar inscripción</button>
+      <div id="mensaje" class="msg"></div>
+    </form>
+  </main>
+
+  <script>
+    const API_URL = 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT';
+
+    const form = document.getElementById('form-inscripcion');
+    const btn = document.getElementById('btn-enviar');
+    const msg = document.getElementById('mensaje');
+
+    function mostrarMensaje(texto, tipo) {
+      msg.textContent = texto;
+      msg.className = `msg ${tipo}`;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      btn.textContent = 'Guardando inscripción...';
+      msg.className = 'msg';
+
+      const payload = {
+        accion: 'registro',
+        nombre: document.getElementById('nombre').value,
+        apellidos: document.getElementById('apellidos').value,
+        edad: document.getElementById('edad').value,
+        whatsapp: document.getElementById('whatsapp').value,
+        contrasena: document.getElementById('contrasena').value,
+        nacionalidad: document.getElementById('nacionalidad').value,
+        provincia: document.getElementById('provincia').value,
+        canton: document.getElementById('canton').value,
+        distrito: document.getElementById('distrito').value
+      };
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (data.ok) {
+          mostrarMensaje(`¡Listo, ${data.nombre}! Tu inscripción fue guardada. Ya puedes ingresar con tu número de WhatsApp y contraseña.`, 'ok');
+          form.reset();
+        } else {
+          mostrarMensaje(data.error || 'No se pudo completar el registro.', 'err');
+        }
+      } catch (err) {
+        mostrarMensaje('Error de conexión. Verifica tu internet o la URL del script.', 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Completar inscripción';
+      }
+    });
+  </script>
+</body>
+</html>
